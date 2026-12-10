@@ -33,6 +33,8 @@ A signed-in child can see only their own checklist for the day, their own book l
 
 ## What we keep
 
+The mobile app sends a random installation code, its platform, and an activity signal while it is open. We keep a hash of the code with the first open and latest activity times, separately from family accounts. Our private usage dashboard shows aggregate counts. These signals do not include names, lessons, or location.
+
 ### About you, the parent
 
 - Your name as you want it shown, your email address, and a protected (hashed) form of your password. If you sign in with Apple or Google, we keep the identifier they give us instead of a password.
