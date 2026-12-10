@@ -63,7 +63,7 @@ If you buy a plan, the purchase is handled by Apple (or Google on Android) and b
 
 ### Technical information
 
-Our server keeps ordinary logs of requests (time, address, what was requested) to keep the service running and secure. The app has no advertising or analytics trackers.
+Our server keeps ordinary logs of requests (time, address, what was requested) to keep the service running and secure. The app does not use advertising trackers.
 
 ## Photos
 
@@ -79,6 +79,7 @@ When you add a photo, the server removes the location and other hidden details f
 ## Companies that help us run the service
 
 - Apple and Google: sign-in, if you choose it, and purchases.
+- Google Maps displays the event map in the Android parent experience. When the map opens, Google receives the IP address, device and SDK information, and a random Maps identifier. Google can also receive map interactions such as panning or zooming, and crash and diagnostic information. Google uses these to operate and improve its services. [Google Maps data practices](https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure)
 - RevenueCat: the status of your family's plan.
 - Resend: sending you emails such as verification and reset codes.
 - Cloudflare: carrying traffic to our server, and holding encrypted backups. The backups are encrypted before they leave our server; Cloudflare cannot read them.
