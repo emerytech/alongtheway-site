@@ -8,7 +8,7 @@ intro: "Plain terms for using the app."
 eyebrow: USING ALONG THE WAY
 ---
 
-**Effective November 12, 2026.**
+**Effective November 12, 2026. Billing information updated December 11, 2026.**
 
 These terms are the agreement between you and **ETS3D LLC**, a Missouri company ("we"), which makes and operates Along the Way, for using the app and its service. By creating an account you agree to them.
 
@@ -37,10 +37,15 @@ Sharing where you are at an event is your choice each time, and the families inv
 
 ## Plans and payment
 
-- New families get 14 days free from signup. After that a plan is needed to keep adding entries. Without a plan you can still sign in, see and export everything you have saved, and delete your account.
-- Plans are a monthly or yearly subscription bought through Apple or Google. The price is shown before you buy. A subscription renews automatically until you cancel it in your Apple or Google account settings, at least 24 hours before the period ends.
-- One plan covers every parent on your family's account.
-- Refunds are handled by Apple or Google under their rules.
+One Family plan covers all parents and children on your account. The plan costs $5.99 per month or $59.99 per year (USD). You can choose either option on the Along the Way website. Stripe processes the payment and shows the price before you confirm.
+
+New families get 14 days free from signup. If you choose a plan during that time, your first charge is due when your free time ends. If you never choose a plan, the trial ends without a charge. You can still sign in, view and export your records, and delete your account. A plan lets you keep adding entries.
+
+Your subscription renews automatically each month or year until you cancel. Each eligible referral credit adds one calendar month to your free time or automatically moves your next scheduled Stripe payment back one calendar month. This applies to both monthly and yearly plans. [How referral credits work](/support/#referral-credits)
+
+To cancel a website subscription, sign in to [Family plan](https://app.alongtheway.cc/family-plan), choose **Manage subscription**, and confirm cancellation in Stripe before your next charge. If you also plan to delete your account, cancel first. For a question about a website charge or a refund request, [contact Along the Way support](/support/).
+
+If Apple or Google bills you for an existing subscription, manage or cancel it in that store’s subscription settings. That store handles refund requests under its own rules.
 
 ## The service
 

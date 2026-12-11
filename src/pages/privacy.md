@@ -8,7 +8,7 @@ intro: "What the app keeps, why, who can see it, and how to remove it."
 eyebrow: FAMILY PRIVACY
 ---
 
-**Effective November 12, 2026.** Along the Way is made and operated by **ETS3D LLC**, a Missouri company.
+**Effective November 12, 2026. Billing information updated December 11, 2026.** Along the Way is made and operated by **ETS3D LLC**, a Missouri company.
 
 Along the Way is an app for homeschool families. It is used by parents. This policy says what the app keeps, why, who can see it, and how to remove it. If anything here is unclear, write to [support@alongtheway.cc](mailto:support@alongtheway.cc).
 
@@ -59,7 +59,11 @@ The app does not track your location. Two features use it, and only when you act
 
 ### Purchases
 
-If you buy a plan, the purchase is handled by Apple (or Google on Android) and by RevenueCat, a service that tells us whether your family's plan is active. We receive the plan, its dates, and an identifier for your family. We never receive your card number.
+When you start checkout on our website, we send Stripe a parent email address, an internal family ID, and the plan you selected. We also send the billing date and identifiers for any referral credits that apply. You enter your payment details directly on Stripe’s checkout page. Along the Way does not receive your full card number or security code.
+
+Stripe sends us updates when you choose a plan, a payment succeeds or fails, or your subscription changes or ends. We keep Stripe customer and subscription IDs, billing event records, and plan dates so we can match payments to your family, provide access, and apply referral credits. We also count families choosing a plan and making a first payment in our internal reports. Children’s names, lessons, and homeschool records are not part of the checkout information we send to Stripe. [Stripe’s privacy policy](https://stripe.com/privacy)
+
+If Apple or Google bills you for an existing subscription, the store handles your payment details and RevenueCat reports the plan and its dates to us using your family’s identifier.
 
 ### Technical information
 
@@ -78,9 +82,10 @@ When you add a photo, the server removes the location and other hidden details f
 
 ## Companies that help us run the service
 
-- Apple and Google: sign-in, if you choose it, and purchases.
+- Stripe processes website subscriptions and hosts the billing portal where parents manage their plans.
+- Apple and Google provide optional sign-in and process payments for subscriptions billed through their stores.
 - Google Maps displays the event map in the Android parent experience. When the map opens, Google receives the IP address, device and SDK information, and a random Maps identifier. Google can also receive map interactions such as panning or zooming, and crash and diagnostic information. Google uses these to operate and improve its services. [Google Maps data practices](https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure)
-- RevenueCat: the status of your family's plan.
+- RevenueCat reports the status of subscriptions billed through Apple or Google.
 - Resend: sending you emails such as verification and reset codes.
 - Cloudflare: carrying traffic to our server, and holding encrypted backups. The backups are encrypted before they leave our server; Cloudflare cannot read them.
 
