@@ -32,7 +32,9 @@ In **Village**, tap **Invite a family** and share your village code. Your friend
 
 **Before you choose a plan**, each credit adds one calendar month to your free time. For example, a new family that signs up with a friend’s code gets the 14-day trial plus one calendar month before its first monthly or yearly payment is due.
 
-**Already chose a plan?** You can see new credits under **Free months earned** in Village. Your scheduled billing date currently stays the same, even if you’re still in your trial. [Contact support](#get-in-touch) so we can review your credit before your next payment.
+**Already chose a monthly or yearly plan through Stripe?** Each new referral credit automatically moves your next payment back one calendar month. For example, if your yearly plan renews on October 15, one credit moves that payment to November 15. This also applies if you chose a plan during your free trial and your first payment is still ahead.
+
+Check **Village → Free months earned** for your credit count and **Family plan → Manage subscription** for your next payment date.
 
 ## A few common questions
 
