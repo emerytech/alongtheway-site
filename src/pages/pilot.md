@@ -1,14 +1,16 @@
 ---
 layout: ../layouts/PageLayout.astro
-title: Walk with us early.
-description: Join the free Along the Way pilot on iPhone and iPad through TestFlight, and help shape a homeschool app for families.
-intro: A small, free pilot for homeschool families who don’t mind a few rough edges and are willing to tell us what they find.
+title: Try upcoming iOS updates.
+description: Download Along the Way on iPhone, iPad, or Android, or request an invitation to test upcoming iOS updates.
+intro: Already use Along the Way? You can help test upcoming iPhone and iPad updates through TestFlight.
 eyebrow: THE PILOT
 art: /art/village.webp
 artAlt: An illustrated family and their neighbours walking along a winding path between welcoming homes.
 ---
 
-## Ask for an invite
+You can download the public app now from the [App Store for iPhone and iPad](https://apps.apple.com/us/app/id6833745201) or [Google Play for Android](https://play.google.com/store/apps/details?id=com.ets3d.alongtheway).
+
+## Ask for a TestFlight invite
 
 The pilot runs through **TestFlight**, Apple’s app for trying apps before they reach the App Store. Places are limited while we make sure everything holds up.
 
@@ -26,14 +28,14 @@ Use the email address you sign in to your Apple Account with — that’s where 
 
 ## What you need
 
-- An iPhone or iPad. An Android version is being tested and is not part of the pilot yet.
+- An iPhone or iPad for the TestFlight beta.
 - The free [TestFlight app](https://apps.apple.com/app/testflight/id899247664) from the App Store.
 - A few minutes now and then to tell us what worked and what didn’t.
 
 ## What to expect
 
-- **It’s free.** The pilot costs nothing. Prices for the finished app are not announced, and you won’t be charged for taking part.
-- **It’s unfinished.** Things will change between builds, and something may break. Keep any record you’re required to hold in another place as well until the app is released.
+- **It’s free.** The pilot costs nothing. You won’t be charged for taking part in the pilot.
+- **It’s unfinished.** Things will change between builds, and something may break. Keep any record you’re required to hold in another place as well while testing beta builds.
 - **Your records are yours.** Your children’s learning records stay inside your family, in the pilot as in the finished app. Read the [privacy policy](/privacy/) and [terms](/terms/) before you start.
 - **You can leave at any time.** Delete your account from Settings in the app, or see [how to delete your account](/delete-account/).
 

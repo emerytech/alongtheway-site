@@ -80,4 +80,4 @@ Check **Village → Free months earned** for your credit count and **Family plan
 
 ## Coming later
 
-Billing and subscriptions are planned. No pricing or launch date is published here. See the [feature overview](/features/#coming-later) for other planned additions.
+See the [feature overview](/features/#coming-later) for planned additions.
