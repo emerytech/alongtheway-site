@@ -10,6 +10,13 @@ eyebrow: YOUR ACCOUNT
 
 You can delete your Along the Way account, and the information kept with it, from inside the app.
 
+## Before you delete your account
+
+Your family subscription keeps renewing until you cancel it. If you want to stop future charges, cancel before deleting your account.
+
+- **Website purchase (Stripe):** Sign in to [Family plan](https://app.alongtheway.cc/family-plan), choose **Manage subscription**, and confirm cancellation in Stripe.
+- **App Store or Google Play purchase:** If Apple or Google bills you, cancel in that store’s subscription settings.
+
 ## In the app
 
 1. Open Along the Way and go to **Settings**.
@@ -23,7 +30,6 @@ You can delete your Along the Way account, and the information kept with it, fro
 - For 30 days the account can be restored from the sign-in screen ("Restore a deleted account").
 - After 30 days your sign-in is permanently deleted. If you were the only parent on the family's account, the family, its children's records, photos, keepsakes, and everything else are permanently deleted too.
 - Encrypted backups are deleted within 90 days.
-- A subscription is not cancelled by deleting the account. Cancel it in your Apple or Google account settings.
 
 ## If you cannot get into the app
 
