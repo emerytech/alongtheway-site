@@ -37,7 +37,7 @@ Sharing where you are at an event is your choice each time, and the families inv
 
 ## Plans and payment
 
-- During testing the app is free. When plans begin, a new family has 14 days free. After that a plan is needed to keep adding entries. Without a plan you can still sign in, see and export everything you have saved, and delete your account.
+- New families get 7 days free from signup. After that a plan is needed to keep adding entries. Without a plan you can still sign in, see and export everything you have saved, and delete your account.
 - Plans are a monthly or yearly subscription bought through Apple or Google. The price is shown before you buy. A subscription renews automatically until you cancel it in your Apple or Google account settings, at least 24 hours before the period ends.
 - One plan covers every parent on your family's account.
 - Refunds are handled by Apple or Google under their rules.
