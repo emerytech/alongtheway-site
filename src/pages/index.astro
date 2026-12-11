@@ -1,7 +1,8 @@
 ---
+import StoreButtons from '../components/StoreButtons.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
-<SiteLayout description="A warm place to log learning, plan homeschool days, keep their work, read the Bible, and connect with the families in your village. In development for mobile.">
+<SiteLayout description="A warm place to log learning, plan homeschool days, keep their work, read the Bible, and connect with the families in your village. Available for iPhone, iPad, and Android.">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> A LITTLE LIGHT FOR THE JOURNEY</p>
@@ -13,8 +14,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <p><strong>$5.99 per month</strong> or <strong>$59.99 per year</strong> for your whole household.</p>
         <p><a href="/support/#referral-credits">How to earn a free month by inviting a family</a></p>
       </div>
-      <div class="hero-actions"><a class="button" href="https://apps.apple.com/us/app/id6833745201">Download on the App Store <span aria-hidden="true">↗</span></a><a class="text-link" href="/features/">Get to know the app <span aria-hidden="true">↗</span></a></div>
-      <p class="release-note">Available for iPhone and iPad.</p>
+      <StoreButtons />
+      <a class="text-link" href="/features/">Get to know the app <span aria-hidden="true">↗</span></a>
     </div>
     <figure class="hero-art">
       <img src="/art/village.webp" alt="An illustrated family and their neighbours walking along a winding path between welcoming homes." width="1600" height="1200" fetchpriority="high" />
@@ -52,7 +53,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   </section>
 
   <section class="verse-section wrap" aria-label="A verse for the journey"><span class="small-sun" aria-hidden="true">◒</span><blockquote>“Your word is a lamp to my feet<br /> and a light to my path.”</blockquote><p>PSALM 119:105 · BEREAN STANDARD BIBLE (BSB)</p></section>
-  <section class="closing-section wrap"><div><p class="eyebrow">COME WALK WITH US</p><h2>A place for your<br /> <em>homeschool days.</em></h2></div><div><p>Take a closer look at the tools, the family boundaries, and the village at the heart of Along the Way.</p><a class="button" href="https://apps.apple.com/us/app/id6833745201">Download on the App Store <span aria-hidden="true">↗</span></a><p class="release-note">Available for iPhone and iPad.</p></div></section>
+  <section class="closing-section wrap"><div><p class="eyebrow">COME WALK WITH US</p><h2>A place for your<br /> <em>homeschool days.</em></h2></div><div><p>Take a closer look at the tools, the family boundaries, and the village at the heart of Along the Way.</p><StoreButtons /></div></section>
 </SiteLayout>
 
 <style>

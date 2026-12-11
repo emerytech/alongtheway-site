@@ -10,7 +10,7 @@ art: /art/progress.webp
 artAlt: An illustrated winding path with milestone stones leads over olive hills toward the sun.
 ---
 
-> [Download Along the Way for iPhone and iPad →](https://apps.apple.com/us/app/id6833745201)
+> [Download Along the Way for iPhone and iPad →](https://apps.apple.com/us/app/id6833745201) · [Get Along the Way for Android →](https://play.google.com/store/apps/details?id=com.ets3d.alongtheway)
 
 ## Learning time
 
@@ -110,13 +110,10 @@ For families who want it, courses, assignments, grades, grade history, and atten
 
 These are planned rather than available features:
 
-- An Android version.
 - Guidance for more states.
 - Messages between families in your village.
 - Calendars shared with selected families in your village.
 - Bible reading plans, bookmarks, and other reading tools.
 - Report cards.
-
-Along the Way is available on the U.S. App Store.
 
 [Have a question? Visit support →](/support/)
