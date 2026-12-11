@@ -26,6 +26,14 @@ For a problem with the app, include your app version, phone model, and a descrip
 
 We haven’t published a response-time commitment.
 
+## Referral credits
+
+In **Village**, tap **Invite a family** and share your village code. Your friend enters it in **Friend’s village code (optional)** when they create their family account. They earn one free month, and you earn one for inviting them, up to 12 months for inviting families. Adding a village connection after signup connects the two families without earning a credit.
+
+**Before you choose a plan**, each credit adds one calendar month to your free time. For example, a new family that signs up with a friend’s code gets the 14-day trial plus one calendar month before its first monthly or yearly payment is due.
+
+**Already chose a plan?** You can see new credits under **Free months earned** in Village. Your scheduled billing date currently stays the same, even if you’re still in your trial. [Contact support](#get-in-touch) so we can review your credit before your next payment.
+
 ## A few common questions
 
 <details>
