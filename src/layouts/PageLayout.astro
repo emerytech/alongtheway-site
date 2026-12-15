@@ -1,6 +1,15 @@
 ---
 import SiteLayout from './SiteLayout.astro';
 const { frontmatter } = Astro.props;
+const features = frontmatter.guide === 'features';
+const support = frontmatter.guide === 'support';
+const topics = features ? [
+  ['family-dashboard', 'Dashboard'], ['day-planner', 'Planner'], ['a-childs-own-checklist', 'Checklists'],
+  ['learning-time', 'Hours'], ['grades-and-report-cards', 'Report cards'], ['keepsakes', 'Keepsakes'],
+  ['your-village', 'Village'], ['bible-reading', 'Bible reading'],
+] : support ? [
+  ['a-few-common-questions', 'Common questions'], ['referral-credits', 'Referral credits'], ['get-in-touch', 'Send a message'],
+] : [];
 ---
 <SiteLayout title={frontmatter.title} description={frontmatter.description} noindex={frontmatter.noindex}>
   <header class:list={['page-heading', 'wrap', { 'with-art': frontmatter.art }]}>
@@ -8,12 +17,36 @@ const { frontmatter } = Astro.props;
       <p class="eyebrow">{frontmatter.eyebrow ?? 'ALONG THE WAY'}</p>
       <h1>{frontmatter.title}</h1>
       <p class="page-intro">{frontmatter.intro ?? frontmatter.description}</p>
+      {features && <div class="actions">
+        <a class="button" href="https://app.alongtheway.cc/sign-up">Start a free 14-day trial <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/#sample-day">Try Wren’s checklist <span aria-hidden="true">↗</span></a>
+      </div>}
       {frontmatter.draft && <p class="draft-label">DRAFT · For owner and legal review · Not a finalized policy</p>}
     </div>
     {frontmatter.art && <img class="page-art" src={frontmatter.art} width="640" height="480" alt={frontmatter.artAlt ?? ''} fetchpriority="high" />}
   </header>
+  {topics.length > 0 && <nav class="topics wrap" aria-label="On this page">
+    {topics.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+  </nav>}
   <div class:list={['page-body', 'wrap', { 'feature-body': frontmatter.wide }]}>
     <article class="prose"><slot /></article>
+    {features ? (
+      <aside class="page-aside guide" aria-label="Sample checklist">
+        <img src="/art/fox.png" width="52" height="52" alt="" />
+        <h2>Try a day with Wren</h2>
+        <p>Check off three sample lessons and see the stickers your child collects.</p>
+        <a href="/#sample-day">Open the checklist →</a>
+        <a class="aside-link" href="/pricing/">See family pricing →</a>
+      </aside>
+    ) : support ? (
+      <aside class="page-aside guide" aria-label="Contact support">
+        <p class="eyebrow">SUPPORT</p>
+        <h2>Need a hand?</h2>
+        <p>Tell us what happened and which device you’re using. Please leave out passwords, codes, and children’s details.</p>
+        <a href="#get-in-touch">Send a message →</a>
+        <a class="aside-link" href="mailto:support@alongtheway.cc">support@alongtheway.cc</a>
+      </aside>
+    ) : (
     <aside class="page-aside" aria-label="Get in touch">
       <span class="small-sun" aria-hidden="true">◒</span>
       <h2>A little help<br /> along the way.</h2>
@@ -21,5 +54,26 @@ const { frontmatter } = Astro.props;
       <a href="mailto:support@alongtheway.cc">support@alongtheway.cc<span aria-hidden="true"> ↗</span></a>
       <a class="aside-link" href="/support/">Visit support <span aria-hidden="true">→</span></a>
     </aside>
+    )}
   </div>
 </SiteLayout>
+
+<style>
+  .actions, .topics { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; margin-top:1.6rem }
+  .topics { gap:.55rem }
+  .topics a { padding:.58rem 1rem; border-radius:2rem; font-size:.83rem; font-weight:600; text-decoration:none; background:var(--soft); border:1px solid var(--line) }
+  .topics a:hover, .topics a:focus-visible { background:var(--accent); color:var(--on-accent) }
+  .guide { background:var(--soft); padding:1.45rem; border:1px solid var(--line); border-radius:1.25rem }
+  .guide .aside-link { margin-top:.85rem }
+  .guide a { font-size:.84rem; font-weight:600 }
+  .guide p { font-size:.88rem }
+  .guide .eyebrow { font-size:.68rem }
+  .guide h2 { margin-top:.8rem }
+  .topics + .page-body :global(h2[id]) { scroll-margin-top:1.5rem }
+  .topics + .page-body :global(h2:target) { color:var(--accent) }
+  @media(max-width:700px) {
+    .topics a { padding:.6rem .8rem; font-size:.8rem }
+    .topics { gap:.45rem }
+    .guide { display:none }
+  }
+</style>

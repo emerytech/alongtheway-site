@@ -10,7 +10,7 @@ async function walk(dir) {
 const files = await walk(root);
 const htmlFiles = files.filter(p => p.endsWith('.html'));
 assert(htmlFiles.length >= 7, 'Expected at least the six public pages and 404.');
-for (const required of ['index.html','features/index.html','support/index.html','privacy/index.html','terms/index.html','delete-account/index.html','404.html']) assert(files.includes(path.join(root,required)), `Missing required page: ${required}`);
+for (const required of ['index.html','features/index.html','pricing/index.html','support/index.html','privacy/index.html','terms/index.html','delete-account/index.html','404.html']) assert(files.includes(path.join(root,required)), `Missing required page: ${required}`);
 for (const filename of htmlFiles) {
   const html = await readFile(filename, 'utf8');
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${filename}: exactly one h1`);
@@ -67,7 +67,7 @@ for (const file of files.filter(p => /\.(css|html)$/.test(p))) {
   assert.doesNotMatch(text, /\/Users\/|server\/\.env|mobile\/\.env|BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|(?:sk_live_|sk-proj-|ghp_)/, 'No local paths or credential material');
 }
 const sitemap = (await Promise.all(files.filter(p => /sitemap.*\.xml$/.test(p)).map(p => readFile(p, 'utf8')))).join('');
-for (const url of ['/', '/features/', '/support/', '/privacy/', '/terms/', '/delete-account/']) assert(sitemap.includes(`https://www.alongtheway.cc${url}<`), `Sitemap missing ${url}`);
+for (const url of ['/', '/features/', '/pricing/', '/support/', '/privacy/', '/terms/', '/delete-account/']) assert(sitemap.includes(`https://www.alongtheway.cc${url}<`), `Sitemap missing ${url}`);
 assert(!sitemap.includes('/404'));
 assert.match(await readFile(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.alongtheway\.cc\/sitemap-index\.xml/);
 console.log(`Passed: ${htmlFiles.length} pages; internal links and anchors; local images; headings; legal pages dated and named; sitemap; no scripts, trackers, storage or credential patterns.`);

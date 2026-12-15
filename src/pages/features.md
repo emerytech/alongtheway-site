@@ -1,16 +1,27 @@
 ---
 layout: ../layouts/PageLayout.astro
-title: A place for your homeschool days.
+title: From the first lesson to the final report card.
 navLabel: Features
 navOrder: 1
 description: Explore learning-time records, day planning, keepsakes, Bible reading, and family connections in Along the Way.
-intro: The plans, the progress, the little things worth keeping. Together in your family’s hands.
+intro: Plan the week on your computer. Let each child check off today’s lessons. Review their work and turn it into a record you can print.
+guide: features
 eyebrow: GET TO KNOW THE APP
 art: /art/progress.webp
 artAlt: An illustrated winding path with milestone stones leads over olive hills toward the sun.
 ---
 
-> [Download Along the Way for iPhone and iPad →](https://apps.apple.com/us/app/id6833745201) · [Get Along the Way for Android →](https://play.google.com/store/apps/details?id=com.ets3d.alongtheway)
+## Family dashboard
+
+Open **Today** to see each child’s next lesson and which checklists are ready for your review. On a computer, the next seven days show how many lessons you’ve planned. Select a date to open that day, or choose **Add lesson** to plan something for today.
+
+### Family calendar
+
+On the web, see lessons and family events together by day, week, or month. Choose one child or see everyone at once. Put the family board on a shared tablet so each child can open their own checklist.
+
+### Learning shortcuts
+
+On the web, save a link to a curriculum website, reading lesson, or video for a child. They can open it from their checklist without having to search for it.
 
 ## Learning time
 
@@ -24,7 +35,7 @@ Set how much time a week you’d like for a subject, and see the week fill in da
 
 ### An hours record to print or keep
 
-Make a PDF for a child’s school year: total hours against your targets, hours by subject, school days by quarter, and, if you want it, the daily log. It is made on your phone and handed to you to print, save, or send. The app doesn’t send it anywhere.
+Print or save a PDF for a child’s school year. It shows total hours against your targets, hours by subject, and school days by quarter. You can include the daily log, too.
 
 ### Core and Non-Core subjects
 
@@ -44,6 +55,8 @@ Lay out a day for the whole family or a particular child. Add a subject, lesson,
 
 Mark an item **Done** to record it as learning time. If you haven’t entered a length, the app asks for it then. You don’t have to enter the same lesson twice.
 
+[Try Wren’s sample checklist](/#sample-day)
+
 ## Daily log
 
 Below the day’s plan, see **“What was done this day”**: logged activities grouped by child, with each child’s total time. The log includes activities you planned and learning you recorded as the day unfolded.
@@ -60,7 +73,7 @@ Keepsakes stay with your family. They are separate from village photos and canno
 
 The optional built-in reader includes the **Berean Standard Bible (BSB)** and **King James Version (KJV)**. The Bible text is bundled in the app, so the text itself does not need to be downloaded while you read.
 
-Choose the family or a child as the reader, open a book and chapter, and mark chapters as read. See chapter progress and continue from where you left off. Saving or changing reading progress requires a connection to the app’s server.
+Choose the family or a child as the reader, open a book and chapter, and mark chapters as read. Continue from where you left off. On the web, you can also highlight a verse or pin a note to it. Saving or changing reading progress requires a connection to the app’s server.
 
 Switch Bible reading on in Settings when it fits your family. It starts switched off. Reading progress is private to your family, and reading a chapter does not automatically log learning hours.
 
@@ -72,7 +85,7 @@ Keep a list of the books each child is reading and has finished, with the author
 
 ## A child’s own checklist
 
-A parent can let a child see their own day: the plan to tick off, their books, and the Bible reader if your family uses it. Nothing else. Switch it on for one child with a code for their own device, or set up a shared **kids’ tablet** once, where each child taps their own name. An optional PIN keeps siblings out of each other’s profiles; it is a privacy gate between children, not a security lock.
+Children can check off lessons, collect stickers, open learning shortcuts, and keep track of their books. Use a code to sign a child in on their own device, or set up a shared **kids’ tablet** where each child taps their name. An optional PIN helps siblings stay in their own profiles.
 
 A child never sees the village, another family, settings, or billing.
 
@@ -82,7 +95,7 @@ A child never sees the village, another family, settings, or billing.
 
 Connect with another homeschool family using a village code. Your village shows connected families and their parents’ display names. Either family can remove a connection.
 
-Parents can choose photos to share with their connected families. These photos are separate from academic records: they have no captions, child-name fields, tags, or links to a child’s record. Connected families may save a copy before a photo expires. See the [draft privacy policy](/privacy/#photos) for visibility and retention details.
+Parents can choose photos to share with their connected families. These photos are separate from academic records: they have no captions, child-name fields, tags, or links to a child’s record. Connected families may save a copy before a photo expires. See the [privacy policy](/privacy/#photos) for visibility and retention details.
 
 ### Events and meet-ups
 
@@ -92,7 +105,7 @@ Your children’s learning records, keepsakes, and Bible reading progress stay i
 
 ## Getting started
 
-A new family is walked through a few short steps: home state, children, school year, village, and Bible reading. Each can be skipped. A short list on the Children tab then points to what to try next, and ticks itself off as you go.
+[Start your 14-day trial](https://app.alongtheway.cc/sign-up) without a card. Set up your family and school year, then add a first lesson. You can [compare monthly and yearly pricing](/pricing/) whenever you’re ready.
 
 ## Family join
 
@@ -100,20 +113,21 @@ A **family join code** brings a second parent into the same family, with access 
 
 If you already have an account, use **Family join** in Settings. Joining another family moves your account; it does not combine records from two families. The app asks for confirmation if you are the last parent leaving a family whose children and records would be deleted.
 
-## Optional detail
+## Grades and report cards
 
 For families who want it, courses, assignments, grades, grade history, and attendance records are built into the app. Grade tracking starts switched off and can be enabled in Settings. Switching it off hides the grade section without deleting its records.
+
+With grade tracking on, choose a child and school year in **Report cards**. Preview the grades, add a comment, and download a printable PDF.
 
 ---
 
 ## Coming later
 
-These are planned rather than available features:
+We’re planning these additions for future releases.
 
 - Guidance for more states.
 - Messages between families in your village.
 - Calendars shared with selected families in your village.
 - Bible reading plans, bookmarks, and other reading tools.
-- Report cards.
 
 [Have a question? Visit support →](/support/)

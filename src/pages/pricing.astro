@@ -1,0 +1,88 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+
+const monthly = 599;
+const yearly = 5999;
+const dollars = (cents: number) => '$' + (cents / 100).toFixed(2);
+---
+<SiteLayout title="Family plan pricing" description="Try Along the Way free for 14 days without a card. One plan covers your whole homeschool family for $5.99 a month or $59.99 a year.">
+  <section class="wrap pricing">
+    <div>
+      <p class="eyebrow">FAMILY PLAN</p>
+      <h1>One plan for <em>everyone.</em></h1>
+      <p class="lede">One price covers every child and parent in your family, whether you plan on a computer or check off lessons on a phone or tablet.</p>
+      <a class="text-link" href="/#sample-day">Try a sample school day <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="offer">
+      <div class="top">
+        <h2>14 days free</h2>
+        <p>No card needed to start.</p>
+      </div>
+      <div class="choice">
+        <div><h3>Monthly</h3><p>Pay each month</p></div>
+        <p><strong>{dollars(monthly)}</strong> / month</p>
+      </div>
+      <div class="choice">
+        <div><h3>Yearly</h3><p>Save {dollars(12 * monthly - yearly)} a year</p></div>
+        <p><strong>{dollars(yearly)}</strong> / year</p>
+      </div>
+      <div class="start">
+        <a class="button" href="https://app.alongtheway.cc/sign-up">Start your free trial <span aria-hidden="true">→</span></a>
+        <p>Choose a plan during your trial and pay when your free time ends. Skip the plan and you won’t be charged.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap questions" aria-labelledby="billing">
+    <div>
+      <p class="eyebrow">THE DETAILS</p>
+      <h2 id="billing">How billing works</h2>
+      <StoreButtons />
+    </div>
+    <div class="prose">
+      <details open>
+        <summary>What happens after the trial?</summary>
+        <p>Your 14 days start when you sign up. If you choose a plan, Stripe charges you in US dollars when your free time ends. Your plan renews monthly or yearly until you cancel.</p>
+        <p>Without a plan, you can still sign in, view your records, and export them. Choose a plan when you’re ready to add more.</p>
+      </details>
+      <details>
+        <summary>How can we earn a free month?</summary>
+        <p>Share your village code with a new family. If they enter it at signup, you each earn one calendar month. Your credit extends your free time or automatically moves your next Stripe payment back a month, even on a yearly plan. You can earn up to 12 months for inviting families. <a href="/support/#referral-credits">See examples</a>.</p>
+      </details>
+      <details>
+        <summary>Where do I manage or cancel my plan?</summary>
+        <p>Sign in on the web and open <a href="https://app.alongtheway.cc/family-plan">Family plan</a>. Choose <strong>Manage subscription</strong> and confirm cancellation in Stripe before your next payment. If Apple or Google already bills you, use that store’s subscription settings.</p>
+      </details>
+      <details>
+        <summary>Does another parent need a separate plan?</summary>
+        <p>No. Use a <a href="/features/#family-join">family join code</a> so you can both see the same children, plans, and records under one subscription.</p>
+      </details>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .pricing, .questions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,7vw,7rem); padding-block:clamp(2.25rem,5vw,5rem) }
+  .pricing { align-items:center }
+  h1 { margin:1.1rem 0; font-size:clamp(3.5rem,6.3vw,6rem) }
+  .lede { max-width:28rem; margin-bottom:1.4rem; font-size:1.08rem }
+  .offer { background:var(--soft); border:1px solid var(--line); border-radius:1.5rem; overflow:hidden; box-shadow:0 5px var(--paper) }
+  .top, .start, .choice { padding:1.5rem clamp(1rem,3vw,2.5rem) }
+  .top { background:#34462d; color:#fff7e7 }
+  .top h2 { font-size:2.6rem }
+  .top p { color:#ebd499; margin-top:.35rem }
+  .choice { display:flex; justify-content:space-between; align-items:center; gap:.75rem; flex-wrap:wrap; border-bottom:1px solid var(--line) }
+  .choice h3 { font:600 1.12rem var(--sans); letter-spacing:0 }
+  .choice p, .start p { color:var(--muted); font-size:.88rem }
+  .choice strong { color:var(--ink); font:normal 2rem var(--serif); letter-spacing:-.04em }
+  .choice > p { white-space:nowrap }
+  .start .button { width:100%; font-size:1rem; margin-bottom:.85rem }
+  .questions { border-top:1px solid var(--line); align-items:start }
+  .questions h2 { margin-top:1rem }
+  .questions details:first-child { padding-top:0 }
+  @media(max-width:850px) {
+    .pricing, .questions { grid-template-columns:minmax(0,1fr); max-width:36rem }
+    .questions .prose { grid-row:2 }
+    .choice strong { font-size:1.65rem }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+const lessons = [
+  ['Mathematics', 'Use paper strips to show halves and quarters', '30 min'],
+  ['Science', 'Look for animal tracks on a walk', '20 min'],
+  ['Reading', 'Read a chapter together', '15 min'],
+];
+---
+<section id="sample-day" aria-labelledby="sample-heading">
+  <div class="wrap sample-layout">
+    <div class="sample-text">
+      <p class="eyebrow">A DAY WITH THE MAPLE FAMILY</p>
+      <h2 id="sample-heading">Your plan.<br /><em>Their checklist.</em></h2>
+      <p>Write a lesson once. When Wren checks it off, you can review the work and log the time.</p>
+      <p>Try checking off a lesson on this sample list. Nothing here is saved to an account.</p>
+      <a class="text-link" href="/features/#day-planner">Explore the planner <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="sheet">
+      <div class="sheet-title">
+        <img src="/art/fox.png" width="52" height="52" loading="lazy" alt="" />
+        <h3>Wren’s day</h3>
+        <span>Sample</span>
+      </div>
+      <div class="list">
+        {lessons.map(([subject, title, time]) => (
+          <label>
+            <input type="checkbox" autocomplete="off" />
+            <span class="sticker" aria-hidden="true">★</span>
+            <span><small>{subject} · {time}</small>{title}</span>
+          </label>
+        ))}
+        <p class="complete" role="status">All three lessons checked off. Well done, Wren!</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section { background:var(--soft); border-top:1px solid var(--line) }
+  .sample-layout { display:grid;grid-template-columns: .86fr 1.14fr;gap:clamp(2rem,7vw,7rem);align-items:center;padding-block:clamp(3rem,6vw,5rem) }
+  .sample-text { max-width:27rem }
+  h2 { margin:1rem 0 1.5rem }
+  .sample-text p + p { margin-top:.7rem }
+  .sample-text a { margin-top:1.5rem }
+  .sheet { background:var(--bg); border-radius:1.5rem;border:1px solid var(--line);box-shadow:0 5px 0 var(--paper),0 15px 32px #49321b0c;overflow:hidden }
+  .sheet-title { display:flex;gap:.8rem;align-items:center;padding:1.25rem 1.65rem;background:#34462d;color:#fff7e7 }
+  .sheet-title span { color:#ebd499;margin-left:auto;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:650 }
+  .sheet-title img { width:2.75rem }
+  .list { padding:0 1.6rem }
+  label { display:flex;align-items:center;gap:1rem;cursor:pointer;font-weight:600;line-height:1.45;padding:1.2rem 0 }
+  label + label { border-top:1px solid var(--line) }
+  label:hover { color:var(--link) }
+  small { display:block;color:var(--muted);margin-bottom:.22rem;font-size:.8rem;font-weight:500 }
+  input { position:absolute;z-index:1;opacity:0;width:2rem;height:2rem;cursor:pointer;margin:0 }
+  .sticker { pointer-events:none;display:grid;place-content:center;flex:none;border:2px solid var(--line);border-radius:.65rem;width:2rem;height:2rem;color:transparent;font-size:1.45rem }
+  input:focus-visible + .sticker { outline:3px solid var(--link);outline-offset:3px }
+  input:checked + .sticker { color:#624010;background:#f7d47f;border-color:#d5a959;transform:rotate(-9deg) }
+  input:checked ~ span:last-child { color:var(--muted) }
+  .complete { display:none;color:var(--accent);font-weight:650;padding-bottom:1.1rem }
+  .list:not(:has(input:not(:checked))) .complete { display:block }
+  @media(prefers-reduced-motion:no-preference) { input:checked + .sticker { animation:pop .32s ease-out } }
+  @keyframes pop { 0% {transform:scale(.75)} 55% {transform:scale(1.22) rotate(-16deg)} }
+  @media(max-width:760px) {
+    .sample-layout { grid-template-columns:1fr }
+    .sheet-title { padding:1rem;gap:.5rem }
+    h3 { font-size:1.6rem }
+    .sheet-title span { font-size:.62rem }
+    .sheet-title img { width:2rem }
+    .list { padding:0 1rem }
+    label { gap:.75rem;font-size:.95rem }
+  }
+</style>
