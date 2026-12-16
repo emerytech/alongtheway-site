@@ -1,6 +1,25 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { topics } from '../src/components/willow-library.js';
+import { indexTopics } from '../src/components/willow-search.js';
+
+const search = indexTopics(topics);
+assert.equal(topics.length, new Set(topics.map(t => t.id)).size);
+for (const topic of topics) {
+  assert(topic.answer && search(topic.title).results.some(t => t.id === topic.id), topic.title);
+}
+for (const [question, id] of [
+  ['How much does it cost?', 'price'], ['do i need a credit card', 'trial'],
+  ['How do I log hours?', 'time'], ['how do i hide attendence', 'attendance'],
+  ['How do I add a child?', 'add'], ['how do i sign up', 'signup'],
+  ['How do I print a report card?', 'report'], ['What is Along the Way?', 'features'],
+]) {
+  const { confident, results } = search(question);
+  assert(confident && results[0].id === id, question);
+}
+assert.equal(search('What is the weather?').results.length, 0);
+assert.equal(search('calendar').confident, false);
 
 const root = path.resolve('dist');
 async function walk(dir) {
@@ -11,7 +30,8 @@ const files = await walk(root);
 const htmlFiles = files.filter(p => p.endsWith('.html'));
 assert(htmlFiles.length >= 7, 'Expected at least the six public pages and 404.');
 for (const required of ['index.html','features/index.html','pricing/index.html','support/index.html','privacy/index.html','terms/index.html','delete-account/index.html','404.html']) assert(files.includes(path.join(root,required)), `Missing required page: ${required}`);
-const willow = (await readFile('src/components/willow.js', 'utf8')).trim();
+const willow = (await Promise.all(['willow-search.js', 'willow.js'].map(name =>
+  readFile('src/components/' + name, 'utf8')))).join('\n').trim();
 const willowPages = ['index.html', 'features/index.html', 'pricing/index.html', 'support/index.html'];
 assert.match(willow, /const key = 'atw\.willow\.welcomed';/);
 assert.doesNotMatch(willow.replace('localStorage.getItem(key)', '').replace("localStorage.setItem(key, '1')", ''),
@@ -29,6 +49,9 @@ for (const filename of htmlFiles) {
   assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=|<[^>]+\son\w+\s*=/i, 'No external scripts or inline event handlers');
   if (hasWillow) {
     assert.match(scripts[0][1], /\bdata-willow-init\b/);
+    assert.match(scripts[0][1], /type="module"/);
+    assert.match(html, /<template id="willow-topics"/);
+    assert.match(html, /aria-label="Your question for Willow"/);
     assert.equal(scripts[0][2].trim(), willow, filename);
     assert.match(html, /href="https:\/\/app\.alongtheway\.cc\/willow"/);
   }
@@ -84,4 +107,4 @@ const sitemap = (await Promise.all(files.filter(p => /sitemap.*\.xml$/.test(p)).
 for (const url of ['/', '/features/', '/pricing/', '/support/', '/privacy/', '/terms/', '/delete-account/']) assert(sitemap.includes(`https://www.alongtheway.cc${url}<`), `Sitemap missing ${url}`);
 assert(!sitemap.includes('/404'));
 assert.match(await readFile(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.alongtheway\.cc\/sitemap-index\.xml/);
-console.log(`Passed: ${htmlFiles.length} pages; internal links and anchors; local images; headings; legal pages dated and named; sitemap; only Willow’s local greeting script, no trackers or credential patterns.`);
+console.log(`Passed: ${htmlFiles.length} pages; internal links and anchors; local images; headings; legal pages dated and named; sitemap; only Willow’s local help script, no trackers or credential patterns.`);

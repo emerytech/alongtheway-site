@@ -1,5 +1,7 @@
 ---
 import welcome from './willow.js?raw';
+import search from './willow-search.js?raw';
+import { topics } from './willow-library.js';
 const portal = 'https://app.alongtheway.cc/willow';
 ---
 <aside id="willow" aria-label="Willow help">
@@ -18,28 +20,31 @@ const portal = 'https://app.alongtheway.cc/willow';
       <button type="button" aria-label="Close Willow" autofocus>×</button>
     </div>
     <div class="answers">
-      <p>New to Along the Way? Let’s start here.</p>
-      <details name="willow-faq">
-        <summary>How does the free trial work?</summary>
-        <p>You get 14 days from signup. You can skip adding a card. If you choose a plan, your first payment is due when your free time ends. If you skip it, you won’t be charged.</p>
-        <a href="https://app.alongtheway.cc/sign-up">Start your free trial →</a>
-      </details>
-      <details name="willow-faq">
-        <summary>How much does it cost?</summary>
-        <p>One plan covers every parent and child in your family for $5.99 a month or $59.99 a year.</p>
-        <a href="/pricing/">Compare plans and referral credits →</a>
-      </details>
-      <details name="willow-faq">
-        <summary>What can my family do?</summary>
-        <p>Plan lessons, give each child a daily checklist, log hours and save favorite projects. You can also connect with other families in your homeschool village.</p>
-        <a href="/#sample-day">Try a sample school day →</a>
-      </details>
-      <a class="ask" href={portal}>Ask Willow a question <span aria-hidden="true">→</span></a>
-      <small>Opens the help library. No sign-in needed.</small>
+      <div class="question" role="search" aria-label="Along the Way help">
+        <input type="text" maxlength="240" autocomplete="off" autocapitalize="sentences"
+          spellcheck="false" enterkeyhint="search" aria-label="Your question for Willow"
+          placeholder="Type a question…" />
+        <button class="ask" type="button" disabled>Ask</button>
+      </div>
+      <small>Your question stays in this browser.</small>
+      <div class="result" tabindex="-1" aria-live="polite" aria-atomic="true">
+        <p class="section"></p>
+        <h3 hidden></h3>
+        <p class="answer" hidden></p>
+        <div class="choices">
+          {Array.from({ length: 4 }, () => <button type="button" hidden></button>)}
+        </div>
+        <a data-topic="trial signup" href="https://app.alongtheway.cc/sign-up" hidden>Start your free trial →</a>
+        <a data-topic="price" href="/pricing/" hidden>Plans and referrals →</a>
+        <a data-topic="features" href="/#sample-day" hidden>Try a sample school day →</a>
+        <a data-topic="support payment unknown" href="/support/" hidden>Contact support →</a>
+      </div>
+      <button class="reset" type="button" hidden>Ask another question</button>
+      <template id="willow-topics">{JSON.stringify(topics)}</template>
     </div>
   </dialog>
 </aside>
-<script is:inline data-willow-init set:html={welcome}></script>
+<script is:inline type="module" data-willow-init set:html={[search, welcome].join('\n')}></script>
 
 <style>
   aside {
@@ -57,7 +62,7 @@ const portal = 'https://app.alongtheway.cc/willow';
     box-shadow: 0 6px 25px #21180e26, 0 1px 4px #21180e21, 0 0 0 1px var(--line);
     font: 400 .95rem/1.35 var(--sans);
   }
-  [hidden] { display:none }
+  [hidden] { display: none !important }
   .launcher, .intro {
     display: flex;
     align-items: center;
@@ -80,7 +85,7 @@ const portal = 'https://app.alongtheway.cc/willow';
   img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.39) }
   .welcome { padding-block: 5px; font-size: .9rem }
   strong { display: block; font: bold 1.22rem/1.35 var(--serif) }
-  button {
+  .dismiss, .intro button {
     display: grid;
     place-items: center;
     border: 0;
@@ -94,16 +99,16 @@ const portal = 'https://app.alongtheway.cc/willow';
     flex: none;
     margin-right: 6px;
   }
-  button:hover { background: var(--soft) }
-  .launcher:hover strong, summary:hover { color: var(--link) }
-  :is(a, button, summary):focus-visible { outline: 3px solid var(--link); outline-offset: 2px }
+  .dismiss:hover { background: var(--soft) }
+  .launcher:hover strong { color: var(--link) }
+  :is(a, button):focus-visible { outline: 3px solid var(--link); outline-offset: 2px }
   dialog {
     position: fixed;
     inset: auto max(var(--edge), env(safe-area-inset-right)) calc(var(--edge) + env(safe-area-inset-bottom)) auto;
     margin: 0;
     border: 1px solid var(--line);
     border-radius: 24px;
-    width: min(385px, 100% - 2 * var(--edge));
+    width: min(420px, 100% - 2 * var(--edge));
     max-height: calc(100dvh - 2 * var(--edge) - env(safe-area-inset-bottom) - env(safe-area-inset-top));
     padding: 0;
     color: var(--ink);
@@ -117,14 +122,52 @@ const portal = 'https://app.alongtheway.cc/willow';
   .intro button:hover { background: #ffffff24 }
   .intro button:focus-visible { outline-color: #fff7e4 }
   .answers { padding: 20px; line-height: 1.5 }
-  .answers > p { margin-bottom: 16px; color: var(--muted) }
-  details { border-top: 1px solid var(--line) }
-  summary { cursor: pointer; padding: 15px 0; font-weight: 600 }
-  details p { color: var(--muted) }
-  details a { display: inline-block; padding: 10px 0 16px; color: var(--link) }
-  .ask { display: flex; justify-content: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; margin-top: 10px }
-  .ask:hover { filter: brightness(.93) }
-  small { display: block; text-align: center; color: var(--muted); margin-top: 10px }
+  .answers button { cursor: pointer; font: 600 .95rem/1.35 var(--sans); border: 0; min-height: 44px }
+  .question {
+    display: flex;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 5px;
+    background: var(--soft);
+  }
+  .question:focus-within { outline: 2px solid var(--link); outline-offset: 1px }
+  input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: inherit;
+    padding: 0 6px;
+    font: 1rem/1.4 var(--sans);
+    border: 0;
+    outline: none;
+  }
+  input::placeholder { color: var(--muted); opacity: 1 }
+  .ask { background: var(--accent); color: var(--on-accent); border-radius: 12px; padding: 0 18px }
+  .ask:disabled { opacity: .72; cursor: default }
+  .ask:enabled:hover { filter: brightness(.93) }
+  small { display: block; color: var(--muted); margin: 7px 0 20px 3px; font-size: .8rem }
+  .result { outline: none; overflow-wrap: anywhere }
+  .section { color: var(--link); font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px }
+  h3 { font: bold 1.32rem/1.2 var(--serif); margin-bottom: 10px }
+  .answer { line-height: 1.55 }
+  .result a { display: inline-block; margin-top: 14px; color: var(--link) }
+  .choices button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 2px;
+    text-align: left;
+    background: transparent;
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+    width: 100%;
+  }
+  .choices button::after { content: '›'; font: 1.35rem/1 var(--sans); color: var(--link) }
+  .choices button:hover { color: var(--link) }
+  .answers .reset { margin-top: 18px; width: 100%; border-radius: 12px; background: var(--soft); color: var(--ink); border: 1px solid var(--line) }
+  .reset:hover { background: var(--selected) }
   /* Keep the trial and download buttons clear on small screens. */
   @media(max-width: 700px) {
     aside {
@@ -148,6 +191,11 @@ const portal = 'https://app.alongtheway.cc/willow';
     strong { font-size: 1.08rem }
     .dismiss { margin-right: 2px }
     .answers { padding: 16px }
+  }
+  @media(max-width: 360px) {
+    .intro { gap: 8px; padding: 12px 4px 12px 12px }
+    h2 { font-size: 1.3rem }
+    .ask { padding-inline: 12px }
   }
   @media(prefers-reduced-motion: no-preference) {
     .portrait { transition: transform .18s ease-out }

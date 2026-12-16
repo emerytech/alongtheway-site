@@ -1,0 +1,730 @@
+[
+  {
+    "id": "add",
+    "section": "My family",
+    "title": "How do I add another child?",
+    "questions": [
+      "Add a kid",
+      "Create a student",
+      "Add my daughter",
+      "Add a fourth child",
+      "Add my son",
+      "Add a sibling"
+    ],
+    "answer": "On Today, choose Add child under Family tools. Enter a first name, add a grade if you like and tap Save. For your first child, look under Today’s lessons."
+  },
+  {
+    "id": "edit",
+    "section": "My family",
+    "title": "How do I change a child’s name or grade?",
+    "questions": [
+      "Edit child",
+      "Rename a student",
+      "Update grade level",
+      "Correct a name"
+    ],
+    "answer": "On Today, tap the child’s name, then Edit child. Change the first name or grade level and tap Save."
+  },
+  {
+    "id": "portrait",
+    "section": "My family",
+    "title": "How can I set a profile picture?",
+    "questions": [
+      "Change avatar",
+      "Set up my child’s profile picture",
+      "Child photo",
+      "Add profile pic",
+      "Use a sticker instead of a photo",
+      "Remove photo",
+      "Change child icon"
+    ],
+    "answer": "On Today, tap the child’s name and choose Edit child. Pick an illustrated avatar or tap Choose photo, crop the picture and save. To switch back, choose Remove photo or Use default picture and save again."
+  },
+  {
+    "id": "join",
+    "section": "My family",
+    "title": "How can another parent join our family?",
+    "questions": [
+      "Family join code",
+      "Invite my spouse",
+      "Add a parent",
+      "Share with husband",
+      "Add my wife",
+      "Second parent"
+    ],
+    "answer": "Open Settings and tap Family join. Give the one-time code only to the adult who should have access to your family records. They can enter it when creating an account. For a separate homeschool family, use a Village invitation instead."
+  },
+  {
+    "id": "signin",
+    "section": "My family",
+    "title": "How do I sign in on a computer?",
+    "questions": [
+      "Login on web",
+      "Use another phone",
+      "Find my existing family",
+      "Desktop portal",
+      "Log in to my account"
+    ],
+    "answer": "Open app.alongtheway.cc in a browser. Use the same parent email and sign-in method you used on your phone. If you see an empty family, check the account in Settings before adding your children again."
+  },
+  {
+    "id": "password",
+    "section": "My family",
+    "title": "How do I reset a forgotten password?",
+    "questions": [
+      "Change password",
+      "Forgot password",
+      "Password reset",
+      "Locked out",
+      "Cannot log in",
+      "Lost my password"
+    ],
+    "answer": "On the sign-in screen choose Forgot password? and follow the email instructions. If you normally use Apple or Google, try that sign-in button first. Keep all codes and passwords out of support messages."
+  },
+  {
+    "id": "verify",
+    "section": "My family",
+    "title": "Where is my verification email?",
+    "questions": [
+      "Verify email",
+      "Missing code",
+      "Did not get an email",
+      "Confirm my email"
+    ],
+    "answer": "Check the parent email shown in Settings and look in spam or junk. Use the verification prompt in Settings to enter the most recent code. Never send the code to support."
+  },
+  {
+    "id": "tablet",
+    "section": "My family",
+    "title": "Can siblings share a tablet?",
+    "questions": [
+      "Kids tablet",
+      "Shared iPad",
+      "Set up tablet",
+      "Switch children"
+    ],
+    "answer": "From the sign-in screen on the shared device, choose Set up a kids’ tablet. Each child can pick their name. To manage connected tablets as a parent, open Settings and choose Kids’ tablets."
+  },
+  {
+    "id": "child-login",
+    "section": "My family",
+    "title": "How does a child sign in?",
+    "questions": [
+      "Sign my kid in",
+      "Child code",
+      "Student login",
+      "Kid access",
+      "Child device",
+      "Child sign in code"
+    ],
+    "answer": "On Today, open the child’s profile. Choose Records, then Child sign-in. Use the child code on the other device under “I’m a child joining my family”. Keep the parent password private."
+  },
+  {
+    "id": "restore",
+    "section": "My family",
+    "title": "How do I restore a deleted account?",
+    "questions": [
+      "Undo deletion",
+      "Recover deleted account",
+      "Restore family",
+      "Accidental deletion"
+    ],
+    "answer": "Within 30 days, choose Restore a deleted account on the sign-in screen and follow the instructions sent to the account email. After the recovery window, deleted records cannot be restored here."
+  },
+  {
+    "id": "delete",
+    "section": "My family",
+    "title": "How do I delete my account?",
+    "questions": [
+      "Close account",
+      "Remove my account",
+      "Delete family",
+      "Delete my data"
+    ],
+    "answer": "Export any records you need first. Check and cancel any subscription separately before deleting. In Settings choose Delete account and review the confirmation carefully. If you are the only parent, deletion affects your whole family."
+  },
+  {
+    "id": "appearance",
+    "section": "My family",
+    "title": "How do I change light or dark mode?",
+    "questions": [
+      "Dark theme",
+      "Light mode",
+      "Match phone",
+      "Appearance"
+    ],
+    "answer": "In Settings, find Appearance. Choose Light, Dark or match your device. This preference applies on this device."
+  },
+  {
+    "id": "willow",
+    "section": "My family",
+    "title": "How does Willow work?",
+    "questions": [
+      "Ask Willow",
+      "Hide Willow",
+      "Turn off Willow",
+      "Who is Willow",
+      "Willow privacy"
+    ],
+    "answer": "I search the help bundled with Along the Way. When available, your device can help match a question to a topic. I can’t see your records or search the web. Only a message you review and send goes to support. You can hide the Today shortcut in Settings."
+  },
+  {
+    "id": "lesson",
+    "section": "Planning & calendars",
+    "title": "How do I plan a lesson?",
+    "questions": [
+      "Add homework",
+      "Create a task",
+      "Assign work for tomorrow",
+      "Make a lesson plan",
+      "Add to plan",
+      "Schedule a lesson"
+    ],
+    "answer": "Open Planner, select the day and choose Add to plan. Choose the children and subject, enter the lesson title and save. Preview the checklist for each child to check how it reads."
+  },
+  {
+    "id": "preview",
+    "section": "Planning & calendars",
+    "title": "Can I see the checklist as my child?",
+    "questions": [
+      "Preview a day",
+      "View child tasks",
+      "Check tomorrow’s work",
+      "Preview lesson"
+    ],
+    "answer": "Open Planner, select the date and use the Preview button for that child. This lets you check what they’ll see before handing over a device."
+  },
+  {
+    "id": "day",
+    "section": "Planning & calendars",
+    "title": "Where are the lessons for another day?",
+    "questions": [
+      "View Tuesday",
+      "Change date",
+      "Weekly dashboard",
+      "See tomorrow",
+      "Progress for a day"
+    ],
+    "answer": "On Today, tap a date in the strip above the lesson cards. The cards and progress rings follow the selected day. Tap Today to return to the current date."
+  },
+  {
+    "id": "checklist",
+    "section": "Planning & calendars",
+    "title": "How do kids check off their work?",
+    "questions": [
+      "Complete tasks",
+      "Earn a sticker",
+      "Mark lesson done",
+      "Daily checklist",
+      "Family board"
+    ],
+    "answer": "Open the child’s Checklist on Today, or choose Open family board so a child can pick their name. They can tap a lesson as they finish it. Parents can review completed work before logging time."
+  },
+  {
+    "id": "review",
+    "section": "Planning & calendars",
+    "title": "Why don’t checked lessons show up in hours?",
+    "questions": [
+      "Approve completed work",
+      "Review tasks",
+      "Log finished lessons",
+      "Missing hours after checklist"
+    ],
+    "answer": "The checklist tracks finished work separately from your time log. Return to Today as a parent, open Review for finished lessons and check the time before logging it. Check All entries first if you already logged the work."
+  },
+  {
+    "id": "calendar",
+    "section": "Planning & calendars",
+    "title": "How do I use the family calendar?",
+    "questions": [
+      "View month",
+      "Weekly calendar",
+      "Filter calendar by child",
+      "Calendar day"
+    ],
+    "answer": "Open Family calendar from Today or Planner. Choose Day, Week or Month. Tap a child’s name to filter, or Everyone to see the whole family. Today brings you back to the current date."
+  },
+  {
+    "id": "event",
+    "section": "Planning & calendars",
+    "title": "How do I add a family event?",
+    "questions": [
+      "Add calendar event",
+      "Create appointment",
+      "Family date",
+      "Schedule an event"
+    ],
+    "answer": "Open Family calendar, select the date, then use + Event or + Family event. For a gathering with other families, use Field trips and events in Village."
+  },
+  {
+    "id": "connect",
+    "section": "Planning & calendars",
+    "title": "How do I connect another calendar?",
+    "questions": [
+      "Apple calendar",
+      "Google calendar",
+      "Subscribe to calendar",
+      "Calendar sync"
+    ],
+    "answer": "In Family calendar, choose Connect or Connect calendars. Follow the options for your calendar app. Treat a subscription link as private because anyone with it may be able to read the calendar."
+  },
+  {
+    "id": "wall",
+    "section": "Planning & calendars",
+    "title": "How do I leave the family board?",
+    "questions": [
+      "Exit calendar",
+      "Close wall view",
+      "Leave calendar",
+      "Back to parent view"
+    ],
+    "answer": "On the shared board, look for the grown-up exit control. Press and hold it to leave. In the ordinary parent calendar, use the back arrow."
+  },
+  {
+    "id": "shortcut",
+    "section": "Planning & calendars",
+    "title": "How do I add a curriculum shortcut?",
+    "questions": [
+      "Link a website",
+      "Open learning app",
+      "Favorite curriculum",
+      "Learning shortcuts",
+      "Add YouTube"
+    ],
+    "answer": "Open Learning shortcuts and choose + Add shortcut. Enter a name and the website or app link. Select the children who should see it, or leave it Parents only. Tap Save shortcut."
+  },
+  {
+    "id": "subject",
+    "section": "Planning & calendars",
+    "title": "How do I set up subjects?",
+    "questions": [
+      "New subject",
+      "Change subject",
+      "Edit subjects",
+      "Add subject"
+    ],
+    "answer": "Open Settings and choose Subjects. Check the existing list first, then add or edit the subject you want to use for lessons and time logs."
+  },
+  {
+    "id": "attendance",
+    "section": "Hours & records",
+    "title": "How do I show or hide attendance?",
+    "questions": [
+      "Turn on attendance",
+      "Attendance sheet",
+      "Hide attendance",
+      "Where is attendance",
+      "Enable attendance",
+      "Track attendance",
+      "Show attendance sheet"
+    ],
+    "answer": "In Settings, switch Show attendance sheet on or off. When it’s on, a child’s profile shows attendance under Today and All attendance in Records. Turning it off hides both controls and keeps past entries. Logged time still counts toward school days."
+  },
+  {
+    "id": "present",
+    "section": "Hours & records",
+    "title": "How do I mark a past day present or absent?",
+    "questions": [
+      "Edit attendance",
+      "Mark absent",
+      "Mark present",
+      "Correct absence"
+    ],
+    "answer": "With Show attendance sheet on, open the child’s profile and choose Records, then All attendance. Select the date and mark it present or absent. To remove a mark, use Clear beside that day."
+  },
+  {
+    "id": "time",
+    "section": "Hours & records",
+    "title": "How do I log school hours?",
+    "questions": [
+      "Record minutes",
+      "Add time",
+      "Log time",
+      "Enter yesterday’s hours",
+      "Backdate hours",
+      "Track homeschool hours"
+    ],
+    "answer": "Choose Log time. Pick a subject and duration, check the date and select the children. Add a lesson or notes if needed. Tap Save, or Save and log another for the next entry."
+  },
+  {
+    "id": "fix-time",
+    "section": "Hours & records",
+    "title": "How can I correct a time entry?",
+    "questions": [
+      "Edit logged hours",
+      "Delete log",
+      "Wrong minutes",
+      "Remove duplicate hours"
+    ],
+    "answer": "On Today, open the child’s profile and choose Records, then All entries. Open the entry, check the date and children, and save your corrections. Use Delete entry only if the whole entry should be removed."
+  },
+  {
+    "id": "hours",
+    "section": "Hours & records",
+    "title": "How do I print an hours record?",
+    "questions": [
+      "Export hours",
+      "Hours PDF",
+      "Print time log",
+      "Download school records",
+      "Family hours report"
+    ],
+    "answer": "Open a child’s profile and choose Records, then Hours record (PDF). For multiple children, Today also offers Family hours record (PDF) under Family tools."
+  },
+  {
+    "id": "targets",
+    "section": "Hours & records",
+    "title": "Where can I check hours and targets?",
+    "questions": [
+      "Progress rings",
+      "Core hours",
+      "Non core",
+      "Hours remaining",
+      "School days",
+      "View details"
+    ],
+    "answer": "Open the child’s profile and tap Progress. Review the school year and targets, then open the details for the breakdown. I can show you where to look, but I can’t read your family’s totals."
+  },
+  {
+    "id": "state",
+    "section": "Hours & records",
+    "title": "Where do I find my state’s homeschool guidance?",
+    "questions": [
+      "State requirements",
+      "Change state",
+      "State laws",
+      "Missouri requirements",
+      "Iowa rules",
+      "Homeschool laws",
+      "State guidance"
+    ],
+    "answer": "In Settings choose Change state or Choose state to see the guide for your state or DC. Review the source and check current requirements with the relevant authority. These guides are planning aids and cannot certify compliance."
+  },
+  {
+    "id": "year",
+    "section": "Hours & records",
+    "title": "How do I add a school year?",
+    "questions": [
+      "New school year",
+      "Change my child’s school year",
+      "Edit year",
+      "Change school dates",
+      "Set school year"
+    ],
+    "answer": "Open the child’s profile, then Records and School year. Choose Edit year to adjust it or Add another school year to start a new one. If there is no year yet, choose Add school year."
+  },
+  {
+    "id": "grade",
+    "section": "Hours & records",
+    "title": "How do I enable grades?",
+    "questions": [
+      "Grade tracking",
+      "Add course",
+      "Record grades",
+      "Assignments",
+      "Turn on grading"
+    ],
+    "answer": "Turn on Grade tracking in Settings. Open the child’s profile and choose Records, then Courses and grades. Add a course to start recording assignments. Hiding grade tracking keeps existing grades."
+  },
+  {
+    "id": "report",
+    "section": "Hours & records",
+    "title": "How do I print a report card?",
+    "questions": [
+      "Report cards",
+      "Download grades",
+      "Grade PDF",
+      "Parent comment",
+      "Print grades"
+    ],
+    "answer": "Turn on Grade tracking in Settings. Under Family tools on Today, choose Report cards. Select the child and school year, preview the grades and add an optional parent comment. Choose Download PDF on web or Save or share PDF on mobile."
+  },
+  {
+    "id": "books",
+    "section": "Hours & records",
+    "title": "How do I keep a reading log?",
+    "questions": [
+      "Log a book",
+      "Book report",
+      "Book log",
+      "Reading history"
+    ],
+    "answer": "Go to the child’s profile, tap Records and open Book log. Add the book there. Bible reading progress is tracked separately in Bible."
+  },
+  {
+    "id": "journal",
+    "section": "Hours & records",
+    "title": "Where is our weekly recap?",
+    "questions": [
+      "Weekly summary",
+      "Family journal",
+      "Memory timeline",
+      "Review our week"
+    ],
+    "answer": "On Today, look under Our week. Choose Weekly recap to review the week or Memory timeline to look back at saved memories."
+  },
+  {
+    "id": "art",
+    "section": "Art & Bible",
+    "title": "Where is Art Studio?",
+    "questions": [
+      "Drawing pad",
+      "Color by number",
+      "Freehand coloring",
+      "Bible coloring pages",
+      "Save artwork"
+    ],
+    "answer": "From Today, open a child’s profile and choose Records, then Keepsakes and Open Art Studio. Choose the drawing pad or a coloring page. Tap Save to Keepsakes when you finish."
+  },
+  {
+    "id": "keepsakes",
+    "section": "Art & Bible",
+    "title": "Where are my child’s keepsakes?",
+    "questions": [
+      "Saved pictures",
+      "View drawings",
+      "Find artwork",
+      "Private keepsakes"
+    ],
+    "answer": "Tap a child’s name on Today and choose Records, then Keepsakes. Check that you opened the right child’s profile. A private keepsake is separate from a photo you share in Village."
+  },
+  {
+    "id": "bible",
+    "section": "Art & Bible",
+    "title": "How do I turn on Bible reading?",
+    "questions": [
+      "Enable Bible",
+      "Bible missing",
+      "Hide Bible",
+      "Show Bible tab"
+    ],
+    "answer": "In Settings, find the Bible switch and turn it on. Open Bible to choose your family or a child as the reader. Turning it off hides the feature."
+  },
+  {
+    "id": "voice",
+    "section": "Art & Bible",
+    "title": "How do I listen to a Bible chapter?",
+    "questions": [
+      "Read aloud",
+      "Bible read aloud",
+      "Why doesn’t Bible read aloud",
+      "Why doesnt Bible read aloud",
+      "Bible voices",
+      "Female narrator",
+      "Male voice",
+      "Bible audio",
+      "No sound"
+    ],
+    "answer": "Open a Bible chapter, tap Text & voice and choose Male or Female. Tap Read chapter aloud. If you hear nothing, check media volume, headphones and Bluetooth. Available voices depend on the device."
+  },
+  {
+    "id": "versions",
+    "section": "Art & Bible",
+    "title": "Which Bible translations can I use?",
+    "questions": [
+      "NKJV",
+      "New King James",
+      "KJV",
+      "BSB",
+      "Change translation",
+      "Bible Gateway"
+    ],
+    "answer": "The Berean Standard Bible and King James Version are bundled in the app. Parents can open the same chapter in New King James Version on Bible Gateway using the NKJV link. That link needs internet."
+  },
+  {
+    "id": "notes",
+    "section": "Art & Bible",
+    "title": "How do I highlight a verse?",
+    "questions": [
+      "Verse notes",
+      "Bookmarks",
+      "Bible highlights",
+      "Pin a note",
+      "Save a verse"
+    ],
+    "answer": "Press and hold a verse to highlight it or clear its highlight. Tap a verse to open notes and bookmarks. Choose Highlights and notes in Bible to revisit saved passages."
+  },
+  {
+    "id": "trial",
+    "section": "Trial & billing",
+    "title": "Will my free trial charge me?",
+    "questions": [
+      "How long is the trial",
+      "Do I need a card",
+      "Trial ends",
+      "Skip payment",
+      "When am I billed",
+      "14 days"
+    ],
+    "answer": "New families get 14 days from signup. Skipping payment does not start a subscription. If you choose a plan during the trial, your first payment is due after your free time ends. Check Family plan for your own dates."
+  },
+  {
+    "id": "price",
+    "section": "Trial & billing",
+    "title": "How much does a family plan cost?",
+    "questions": [
+      "How do I pay",
+      "Pricing",
+      "How much is it",
+      "Annual subscription",
+      "Monthly plan",
+      "Yearly price",
+      "Subscribe"
+    ],
+    "answer": "One family plan covers all parents and children on the account. Open Settings, then Open family plan for current monthly and yearly prices, your free time and checkout. Check the amount and payment date before confirming."
+  },
+  {
+    "id": "cancel",
+    "section": "Trial & billing",
+    "title": "How do I cancel a subscription?",
+    "questions": [
+      "Cancel my plan",
+      "Stop billing",
+      "Cancel membership",
+      "Manage subscription",
+      "Stop renewal"
+    ],
+    "answer": "For a website plan, open Family plan on the web, choose Manage subscription and confirm cancellation in Stripe. If your receipt is from Apple or Google, use that store’s subscription settings. Deleting the app does not cancel a plan."
+  },
+  {
+    "id": "expired",
+    "section": "Trial & billing",
+    "title": "Can I still see records after my trial?",
+    "questions": [
+      "Read only",
+      "Plan expired",
+      "Access after cancellation",
+      "Export without a plan",
+      "What happens to my records if I cancel"
+    ],
+    "answer": "You can still view and export your records. To keep adding work after free access ends, check Family plan in Settings."
+  },
+  {
+    "id": "referral",
+    "section": "Trial & billing",
+    "title": "How do referral credits work?",
+    "questions": [
+      "Refer a friend",
+      "Free month",
+      "Referral link",
+      "Share my referral code",
+      "Delay next charge"
+    ],
+    "answer": "Choose Village, then Invite a family. Share the village code for the new family to use at signup. Each family earns a free month. For an active Stripe plan the credit moves the next charge back automatically. Store billing dates are managed separately."
+  },
+  {
+    "id": "payment",
+    "section": "Trial & billing",
+    "title": "What if checkout failed or I was charged twice?",
+    "questions": [
+      "Duplicate payment",
+      "Double charged",
+      "Refund",
+      "Charged twice",
+      "Card declined",
+      "Billing problem",
+      "Payment failed",
+      "Checkout error"
+    ],
+    "answer": "Check your receipt and Family plan before trying to pay again. Support can investigate a specific charge. Include the date and billing provider, and leave out card details and security codes."
+  },
+  {
+    "id": "village",
+    "section": "Village & support",
+    "title": "How do I connect with another family?",
+    "questions": [
+      "Village code",
+      "Village invitation",
+      "Join a village",
+      "Invite a friend",
+      "Family join vs village"
+    ],
+    "answer": "Open Village. Choose Invite a family to share a village code, or enter the other family’s code and tap Connect. A village connection keeps learning records separate. Family join gives a parent access to your family records."
+  },
+  {
+    "id": "feed",
+    "section": "Village & support",
+    "title": "Where can I share a question with my village?",
+    "questions": [
+      "Village feed",
+      "Make a post",
+      "Share resources",
+      "Village discussion"
+    ],
+    "answer": "Open Village and choose Village feed. Keep personal records and children’s identifying details out of posts. Use support for questions about your own account."
+  },
+  {
+    "id": "trip",
+    "section": "Village & support",
+    "title": "How do I plan a field trip?",
+    "questions": [
+      "Village events",
+      "Group gathering",
+      "Meet up",
+      "Invite families to an event"
+    ],
+    "answer": "In Village choose Field trips and events. Start an event and review the families you are sharing it with before saving. For your household only, use Family calendar."
+  },
+  {
+    "id": "market",
+    "section": "Village & support",
+    "title": "Where is the marketplace?",
+    "questions": [
+      "Curriculum for sale",
+      "Buy supplies",
+      "Used books",
+      "Sell curriculum"
+    ],
+    "answer": "Open Village and choose Marketplace to browse listings. Use the listing’s conversation for questions and keep personal details out of public descriptions."
+  },
+  {
+    "id": "photos",
+    "section": "Village & support",
+    "title": "Who can see village photos?",
+    "questions": [
+      "Share a photo",
+      "Report a photo",
+      "Village pictures",
+      "Photo privacy"
+    ],
+    "answer": "Photos posted in Village are shared with connected families. For a private memory, use Keepsakes instead. To flag another family’s picture, open it and choose Report photo."
+  },
+  {
+    "id": "block",
+    "section": "Village & support",
+    "title": "How do I block a family?",
+    "questions": [
+      "Remove a connection",
+      "Unblock family",
+      "Block someone",
+      "Disconnect family"
+    ],
+    "answer": "Open Village and find the family in your connections. Choose Block to prevent reconnection. Unblocking does not reconnect you automatically."
+  },
+  {
+    "id": "offline",
+    "section": "Village & support",
+    "title": "What works offline?",
+    "questions": [
+      "No internet",
+      "Server unavailable",
+      "Connection error",
+      "Cannot connect",
+      "Offline help"
+    ],
+    "answer": "These help topics are stored with the app. On the web, keep the page open if you lose your connection. Family data, support requests and links to outside websites need a connection. Reconnect before retrying a save."
+  },
+  {
+    "id": "support",
+    "section": "Village & support",
+    "title": "How do I reach a person?",
+    "questions": [
+      "Customer service",
+      "Contact support",
+      "Support email",
+      "Report a bug",
+      "Talk to someone"
+    ],
+    "answer": "Use Contact support below to review a message before sending it, or email support@alongtheway.cc. Include the screen and what happened. Leave out passwords, codes, card details and children’s information."
+  }
+]

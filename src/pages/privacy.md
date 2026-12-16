@@ -21,7 +21,7 @@ Along the Way is an app for homeschool families. It is used by parents. This pol
 
 ## Willow on the website
 
-The public website saves one setting in your browser to remember that Willow has greeted you. It contains no name, identifier, or questions. Clearing your site data resets the greeting. If your browser blocks storage, you can still open Willow from her portrait.
+The public website saves one setting in your browser to remember that Willow has greeted you. It contains no name, identifier, or questions. Willow searches help topics in your browser. The website does not save your questions or send them to support. Clearing your site data resets the greeting. If your browser blocks storage, you can still open Willow from her portrait.
 
 ## Who the app is for
 
