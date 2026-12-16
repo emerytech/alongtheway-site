@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import WillowOrigin from '../components/WillowOrigin.astro';
 import Willow from '../components/Willow.astro';
 const showWillow = ['', '/features', '/pricing', '/support'].includes(Astro.url.pathname.replace(/\/$/, ''));
 interface Props { title?: string; description: string; noindex?: boolean; }
@@ -57,6 +58,7 @@ const current = (url: string) => Astro.url.pathname === url;
     </header>
     {showWillow && <Willow />}
     <main id="main" tabindex="-1"><slot /></main>
+    <WillowOrigin />
     <footer class="site-footer">
       <div class="wrap footer-top">
         <div><a class="footer-brand" href="/">Along the Way</a><p>A little light for the journey.</p></div>

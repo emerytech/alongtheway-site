@@ -48,6 +48,10 @@ for (const filename of htmlFiles) {
   assert.match(html, /href="#main"/, `${filename}: skip link`);
   assert.match(html, /property="og:image"/, `${filename}: share image`);
   assert.match(html, /rel="canonical"/, `${filename}: canonical URL`);
+  if (html.includes('class="site-footer"')) {
+    assert.match(html, /id="willow-origin-title"/);
+    assert.match(html, /Inspired by Isaiah 44:3–4/);
+  }
   const hasWillow = willowPages.includes(path.relative(root, filename));
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   assert.equal(scripts.length, hasWillow ? 1 : 0, filename);
