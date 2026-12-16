@@ -7,6 +7,8 @@ import { indexTopics } from '../src/components/willow-search.js';
 const search = indexTopics(topics);
 assert.equal(topics.length, new Set(topics.map(t => t.id)).size);
 for (const topic of topics) {
+  // Cloudflare rewrites visible email addresses, including text inside HTML templates.
+  assert.doesNotMatch(JSON.stringify(topic), /@/, 'Keep email addresses out of embedded topics');
   assert(topic.answer && search(topic.title).results.some(t => t.id === topic.id), topic.title);
 }
 for (const [question, id] of [

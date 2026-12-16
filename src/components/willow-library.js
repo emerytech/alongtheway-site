@@ -20,7 +20,7 @@ const visitors = {
   cancel: { questions: ['Cancel', 'Can I cancel anytime'] },
   support: {
     questions: ['Talk to a human', 'Contact you', 'Email support'],
-    answer: 'Use the form on the Support page or email support@alongtheway.cc. Tell us which screen you were on and what happened. Leave out passwords, codes, card details and children’s information.',
+    answer: 'Choose Contact support to open the website’s support form. Tell us which screen you were on and what happened. Leave out passwords, codes, card details and children’s information.',
   },
   willow: {
     answer: 'I look up answers in the Along the Way help topics included on this page. Your questions stay in this browser. I can’t see family records, search the web or send messages to support.',
