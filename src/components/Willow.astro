@@ -26,7 +26,7 @@ const portal = 'https://app.alongtheway.cc/willow';
           placeholder="Type a question…" />
         <button class="ask" type="button" disabled>Ask</button>
       </div>
-      <small>Your question stays in this browser.</small>
+      <small>Searches stay here unless you choose to send a message.</small>
       <div class="result" tabindex="-1" aria-live="polite" aria-atomic="true">
         <p class="section"></p>
         <h3 hidden></h3>
@@ -37,10 +37,40 @@ const portal = 'https://app.alongtheway.cc/willow';
         <a data-topic="trial signup" href="https://app.alongtheway.cc/sign-up" hidden>Start your free trial →</a>
         <a data-topic="price" href="/pricing/" hidden>Plans and referrals →</a>
         <a data-topic="features" href="/#sample-day" hidden>Try a sample school day →</a>
-        <a data-topic="support payment unknown" href="/support/" hidden>Contact support →</a>
       </div>
+      <button class="contact" type="button" hidden>Contact support</button>
       <button class="reset" type="button" hidden>Ask another question</button>
       <template id="willow-topics">{JSON.stringify(topics)}</template>
+    </div>
+    <div class="support" hidden>
+      <form method="dialog" id="willow-contact" autocomplete="off">
+        <h3>Contact support</h3>
+        <p>We’ll reply by email. Leave out children’s details, passwords, codes and card numbers.</p>
+        <label>Your name<input name="name" required maxlength="100" autocomplete="name" pattern=".*\S.*" /></label>
+        <label>Your email<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+        <label>Your question<textarea name="message" required minlength="5" maxlength="1500" rows="4"></textarea></label>
+        <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <button class="primary" type="submit">Review message</button>
+        <button class="back" type="button">Back to Willow</button>
+      </form>
+      <div class="review" hidden>
+        <h3 tabindex="-1">Review your message</h3>
+        <p>Only these details will go to Along the Way support.</p>
+        <div class="preview">
+          <strong></strong>
+          <span></span>
+          <p></p>
+        </div>
+        <p class="issue" role="alert" hidden></p>
+        <button class="primary send" type="button">Send to support</button>
+        <button class="edit" type="button">Edit message</button>
+      </div>
+      <div class="receipt" hidden>
+        <p class="section">Along the Way support</p>
+        <h3 tabindex="-1">Your request is saved.</h3>
+        <p>It’s in our support queue. We’ll reply to the email address you provided.</p>
+        <button class="primary done" type="button">Back to Willow</button>
+      </div>
     </div>
   </dialog>
 </aside>
@@ -168,6 +198,42 @@ const portal = 'https://app.alongtheway.cc/willow';
   .choices button:hover { color: var(--link) }
   .answers .reset { margin-top: 18px; width: 100%; border-radius: 12px; background: var(--soft); color: var(--ink); border: 1px solid var(--line) }
   .reset:hover { background: var(--selected) }
+  .support { padding: 20px; line-height: 1.45 }
+  .support p { color: var(--muted); font-size: .91rem }
+  .support label { display: block; font-weight: 600; margin-top: 12px }
+  .support :is(input, textarea) {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    font: 400 1rem/1.35 var(--sans);
+    color: var(--ink);
+    background: var(--soft);
+    margin-top: 4px;
+    resize: vertical;
+  }
+  .support :is(input, textarea):focus { outline: 2px solid var(--link); outline-offset: 1px }
+  .support .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0 }
+  .support button, .answers .contact {
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    cursor: pointer;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--link);
+    font: 600 .95rem/1.4 var(--sans);
+    margin-top: 5px;
+  }
+  .support .primary, .answers .primary { margin-top: 16px; background: var(--accent); color: var(--on-accent) }
+  .support button:disabled { cursor: wait; opacity: .7 }
+  .answers .contact + .reset { margin-top: 6px }
+  .support button:hover, .answers .contact:hover { text-decoration: underline }
+  .preview { background: var(--soft); border-radius: 14px; padding: 15px; margin: 14px 0; overflow-wrap: anywhere }
+  .preview span { font-size: .9rem; color: var(--muted) }
+  .preview p { white-space: pre-wrap; margin-top: 12px; color: var(--ink); font-size: 1rem }
+  .support .issue { font-weight: 600; color: var(--link) }
   /* Keep the trial and download buttons clear on small screens. */
   @media(max-width: 700px) {
     aside {
@@ -196,6 +262,13 @@ const portal = 'https://app.alongtheway.cc/willow';
     .intro { gap: 8px; padding: 12px 4px 12px 12px }
     h2 { font-size: 1.3rem }
     .ask { padding-inline: 12px }
+  }
+  @media(max-height: 660px) {
+    .support { padding: 12px 16px }
+    .support label { margin-top: 7px; font-size: .9rem }
+    .support textarea { height: 76px }
+    .support .primary { margin-top: 10px }
+    .support p { line-height: 1.35 }
   }
   @media(prefers-reduced-motion: no-preference) {
     .portrait { transition: transform .18s ease-out }

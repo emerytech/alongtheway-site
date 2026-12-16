@@ -36,8 +36,11 @@ const willow = (await Promise.all(['willow-search.js', 'willow.js'].map(name =>
   readFile('src/components/' + name, 'utf8')))).join('\n').trim();
 const willowPages = ['index.html', 'features/index.html', 'pricing/index.html', 'support/index.html'];
 assert.match(willow, /const key = 'atw\.willow\.welcomed';/);
-assert.doesNotMatch(willow.replace('localStorage.getItem(key)', '').replace("localStorage.setItem(key, '1')", ''),
-  /localStorage|fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|indexedDB|https?:/i, 'Willow only stores a welcome flag and makes no network requests');
+const supportCall = "fetch('https://api.alongtheway.cc/willow/website',";
+assert(willow.includes(supportCall) && willow.includes("credentials: 'omit'"));
+assert(willow.includes("send.addEventListener('click'") && willow.includes('confirmed: true'));
+assert.doesNotMatch(willow.replace(supportCall, '').replace('localStorage.getItem(key)', '').replace("localStorage.setItem(key, '1')", ''),
+  /localStorage|fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|indexedDB|https?:/i, 'Only the welcome flag and fixed Willow submission endpoint are allowed');
 for (const filename of htmlFiles) {
   const html = await readFile(filename, 'utf8');
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${filename}: exactly one h1`);
@@ -57,15 +60,20 @@ for (const filename of htmlFiles) {
     assert.equal(scripts[0][2].trim(), willow, filename);
     assert.match(html, /href="https:\/\/app\.alongtheway\.cc\/willow"/);
   }
-  // The contact (support) and pilot pages carry a plain, no-JavaScript form that posts to
-  // the app API. Every other page stays form-free, and no page may reach the API any other way.
+  // Exclude the exact audited script and one local review dialog, never a native network form.
+  const reviewForm = /<form\b(?=[^>]*\bid="willow-contact")(?=[^>]*\bmethod="dialog")[^>]*>/gi;
+  const reviewTags = html.match(reviewForm) ?? [];
+  assert.equal(reviewTags.length, hasWillow ? 1 : 0, filename);
+  assert.doesNotMatch(reviewTags.join(''), /action=/i);
+  const staticHtml = html.replace(willow, '').replace(reviewForm, '');
+  // Ordinary contact and pilot forms are still the only native POSTs.
   const formsAllowed = /(^|\/)(support|pilot)\/index\.html$/.test(path.relative(root, filename));
   const banned = formsAllowed
     ? /<iframe\b|fonts\.google|googletagmanager|google-analytics|cloudflareinsights|NIV/i
     : /<iframe\b|<form\b|fonts\.google|googletagmanager|google-analytics|cloudflareinsights|NIV|api\.alongtheway\.cc/i;
-  assert.doesNotMatch(html, banned, `${filename}: disallowed dependency or content`);
+  assert.doesNotMatch(staticHtml, banned, `${filename}: disallowed dependency or content`);
   if (formsAllowed) {
-    for (const form of html.matchAll(/<form\b[^>]*>/g)) {
+    for (const form of staticHtml.matchAll(/<form\b[^>]*>/g)) {
       assert.match(form[0], /\baction="https:\/\/api\.alongtheway\.cc\/[a-z-]+"/, `${filename}: a form must post to the app API`);
       assert.match(form[0], /\bmethod="post"/i, `${filename}: a form must use POST`);
     }
@@ -109,4 +117,4 @@ const sitemap = (await Promise.all(files.filter(p => /sitemap.*\.xml$/.test(p)).
 for (const url of ['/', '/features/', '/pricing/', '/support/', '/privacy/', '/terms/', '/delete-account/']) assert(sitemap.includes(`https://www.alongtheway.cc${url}<`), `Sitemap missing ${url}`);
 assert(!sitemap.includes('/404'));
 assert.match(await readFile(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.alongtheway\.cc\/sitemap-index\.xml/);
-console.log(`Passed: ${htmlFiles.length} pages; internal links and anchors; local images; headings; legal pages dated and named; sitemap; only Willow’s local help script, no trackers or credential patterns.`);
+console.log(`Passed: ${htmlFiles.length} pages; internal links and anchors; local images; headings; legal pages dated and named; sitemap; Willow local help and confirmed support, no trackers or credential patterns.`);

@@ -20,10 +20,10 @@ const visitors = {
   cancel: { questions: ['Cancel', 'Can I cancel anytime'] },
   support: {
     questions: ['Talk to a human', 'Contact you', 'Email support'],
-    answer: 'Choose Contact support to open the website’s support form. Tell us which screen you were on and what happened. Leave out passwords, codes, card details and children’s information.',
+    answer: 'Choose Contact support here to send our team a message. Tell us which screen you were on and what happened. Leave out passwords, codes, card details and children’s information.',
   },
   willow: {
-    answer: 'I look up answers in the Along the Way help topics included on this page. Your questions stay in this browser. I can’t see family records, search the web or send messages to support.',
+    answer: 'I look up answers in the Along the Way help topics included on this page. I can’t see family records or search the web. Questions stay in this browser unless you review a message and choose Send to support.',
   },
 };
 

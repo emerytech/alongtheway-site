@@ -11,7 +11,8 @@ has no app server, database, account forms, cookies, analytics, tracking pixels 
 Willow’s inline script on Home, Features, Pricing and Support answers questions locally and
 remembers the greeting in this browser with a single flag (`atw.willow.welcomed`).
 The portrait links directly to the portal help library without JavaScript. Only explicit
-contact and pilot form submissions reach the API. System serif and sans-serif fonts follow the
+contact and pilot form submissions and the final Send to support action in Willow reach
+the API. Willow’s review form uses method="dialog" and omits cookies on submission. System serif and sans-serif fonts follow the
 app’s light and dark palette. The colour scheme follows the visitor’s device preference.
 The footer’s Appearance choices provide a page-only light/dark override using CSS;
 the choice is not stored and new pages return to the device preference.
@@ -25,7 +26,7 @@ Astro CLI telemetry is disabled in the provided npm commands.
 Run `node scripts/sync-willow.mjs /path/to/along-the-way` with a trusted app checkout.
 Review the public text in `src/components/willow-topics.json` and run the build and site
 checks before publishing it. Visitor-specific answers live in `willow-library.js`.
-The matcher runs in the browser. No search query is stored or sent to support.
+The matcher runs in the browser. Only the details a visitor reviews and explicitly submits go to the support queue.
 
 ## Run locally
 
