@@ -7,8 +7,11 @@ Zeus container through Cloudflare Tunnel. Canonical address:
 ## Why Astro
 
 Astro builds ordinary HTML and CSS from shared layouts and Markdown content. This site
-has no server, runtime JavaScript, database, account forms, cookies, analytics, tracking
-pixels, remote fonts, or app API calls. System serif and sans-serif fonts follow the
+has no app server, database, account forms, cookies, analytics, tracking pixels or remote fonts.
+Willow’s inline script on Home, Features, Pricing and Support opens a help panel and
+remembers the greeting in this browser with a single flag (`atw.willow.welcomed`).
+The portrait links directly to the portal help library without JavaScript. Only explicit
+contact and pilot form submissions reach the API. System serif and sans-serif fonts follow the
 app’s light and dark palette. The colour scheme follows the visitor’s device preference.
 The footer’s Appearance choices provide a page-only light/dark override using CSS;
 the choice is not stored and new pages return to the device preference.
@@ -39,8 +42,8 @@ npm run preview
 
 `dist/` is the complete static website. The checker verifies page count, internal links
 and anchors, local image references, alt attributes, one H1 per page, metadata, legal
-draft labels, sitemap entries, and absence of runtime scripts, remote resources,
-browser storage, local filesystem paths and common credential patterns.
+dates, sitemap entries, Willow’s limited script and storage exception, and absence of
+remote resources, local filesystem paths and common credential patterns.
 
 ## Add a page
 

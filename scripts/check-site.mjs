@@ -11,6 +11,11 @@ const files = await walk(root);
 const htmlFiles = files.filter(p => p.endsWith('.html'));
 assert(htmlFiles.length >= 7, 'Expected at least the six public pages and 404.');
 for (const required of ['index.html','features/index.html','pricing/index.html','support/index.html','privacy/index.html','terms/index.html','delete-account/index.html','404.html']) assert(files.includes(path.join(root,required)), `Missing required page: ${required}`);
+const willow = (await readFile('src/components/willow.js', 'utf8')).trim();
+const willowPages = ['index.html', 'features/index.html', 'pricing/index.html', 'support/index.html'];
+assert.match(willow, /const key = 'atw\.willow\.welcomed';/);
+assert.doesNotMatch(willow.replace('localStorage.getItem(key)', '').replace("localStorage.setItem(key, '1')", ''),
+  /localStorage|fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|indexedDB|https?:/i, 'Willow only stores a welcome flag and makes no network requests');
 for (const filename of htmlFiles) {
   const html = await readFile(filename, 'utf8');
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${filename}: exactly one h1`);
@@ -18,7 +23,15 @@ for (const filename of htmlFiles) {
   assert.match(html, /href="#main"/, `${filename}: skip link`);
   assert.match(html, /property="og:image"/, `${filename}: share image`);
   assert.match(html, /rel="canonical"/, `${filename}: canonical URL`);
-  assert.doesNotMatch(html, /<script\b/i, `${filename}: static pages must have no scripts`);
+  const hasWillow = willowPages.includes(path.relative(root, filename));
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  assert.equal(scripts.length, hasWillow ? 1 : 0, filename);
+  assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=|<[^>]+\son\w+\s*=/i, 'No external scripts or inline event handlers');
+  if (hasWillow) {
+    assert.match(scripts[0][1], /\bdata-willow-init\b/);
+    assert.equal(scripts[0][2].trim(), willow, filename);
+    assert.match(html, /href="https:\/\/app\.alongtheway\.cc\/willow"/);
+  }
   // The contact (support) and pilot pages carry a plain, no-JavaScript form that posts to
   // the app API. Every other page stays form-free, and no page may reach the API any other way.
   const formsAllowed = /(^|\/)(support|pilot)\/index\.html$/.test(path.relative(root, filename));
@@ -63,11 +76,12 @@ for (const legal of ['privacy', 'terms']) {
 }
 for (const file of files.filter(p => /\.(css|html)$/.test(p))) {
   const text = await readFile(file, 'utf8');
-  assert.doesNotMatch(text, /(?:@import|@font-face)|url\(["']?https?:|document\.cookie|localStorage|sessionStorage/i, 'No remote assets, cookies or browser storage');
+  assert.doesNotMatch(text, /(?:@import|@font-face)|url\(["']?https?:|document\.cookie|sessionStorage/i, 'No remote assets, cookies or session storage');
+  assert.doesNotMatch(text.replace(willow, ''), /localStorage/i, 'Only Willow can remember the greeting');
   assert.doesNotMatch(text, /\/Users\/|server\/\.env|mobile\/\.env|BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|(?:sk_live_|sk-proj-|ghp_)/, 'No local paths or credential material');
 }
 const sitemap = (await Promise.all(files.filter(p => /sitemap.*\.xml$/.test(p)).map(p => readFile(p, 'utf8')))).join('');
 for (const url of ['/', '/features/', '/pricing/', '/support/', '/privacy/', '/terms/', '/delete-account/']) assert(sitemap.includes(`https://www.alongtheway.cc${url}<`), `Sitemap missing ${url}`);
 assert(!sitemap.includes('/404'));
 assert.match(await readFile(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.alongtheway\.cc\/sitemap-index\.xml/);
-console.log(`Passed: ${htmlFiles.length} pages; internal links and anchors; local images; headings; legal pages dated and named; sitemap; no scripts, trackers, storage or credential patterns.`);
+console.log(`Passed: ${htmlFiles.length} pages; internal links and anchors; local images; headings; legal pages dated and named; sitemap; only Willow’s local greeting script, no trackers or credential patterns.`);

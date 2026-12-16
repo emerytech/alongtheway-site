@@ -19,6 +19,10 @@ Along the Way is an app for homeschool families. It is used by parents. This pol
 - Other families see only what you choose to share with them, and never a child's name or records.
 - You can delete your account, and everything with it, from inside the app.
 
+## Willow on the website
+
+The public website saves one setting in your browser to remember that Willow has greeted you. It contains no name, identifier, or questions. Clearing your site data resets the greeting. If your browser blocks storage, you can still open Willow from her portrait.
+
 ## Who the app is for
 
 Accounts are made by parents and guardians, who must be adults. Children do not create accounts. A parent may enter information about their own children, as described below. By doing so the parent gives consent for that information to be kept for the family's own use.
