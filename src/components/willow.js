@@ -181,8 +181,19 @@
   });
   show('Popular questions', popular);
 
+  // One preference across the public pages. Never persist questions or personal details.
+  const key = 'atw.willow.welcomed';
+  function remember(value) {
+    try { localStorage.setItem(key, value); } catch { /* Still works on this page. */ }
+  }
+
+  function setMinimized(minimized) {
+    root.classList.toggle('minimized', minimized);
+    dismiss.hidden = minimized;
+  }
+
   function collapse() {
-    welcome.hidden = dismiss.hidden = true;
+    welcome.hidden = true;
     launch.removeAttribute('aria-describedby');
   }
 
@@ -191,10 +202,16 @@
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     collapse();
+    if (root.classList.contains('minimized')) {
+      setMinimized(false);
+      remember('1');
+    }
     panel.showModal();
   });
   dismiss.addEventListener('click', () => {
     collapse();
+    setMinimized(true);
+    remember('minimized');
     launch.focus({ preventScroll: true });
   });
   panel.querySelector('.intro button').addEventListener('click', () => panel.close());
@@ -205,16 +222,20 @@
     if (event.key === 'Escape' && !panel.open) collapse();
   });
 
-  // A single local flag across the public pages. No identifier or visitor history.
-  const key = 'atw.willow.welcomed';
-  try {
-    if (localStorage.getItem(key)) return;
-    localStorage.setItem(key, '1');
-  } catch {
-    // With storage blocked keep the portrait, without a repeating greeting.
-    return;
+  function restore(firstVisit) {
+    let saved;
+    try { saved = localStorage.getItem(key); }
+    catch { saved = '1'; }
+    setMinimized(saved === 'minimized');
+    if (saved || !firstVisit) return;
+    remember('1');
+    welcome.hidden = false;
   }
-  welcome.hidden = dismiss.hidden = false;
+  restore(true);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restore(false);
+  });
+  if (welcome.hidden) return;
   launch.setAttribute('aria-describedby', welcome.id);
   // The mobile greeting starts in the page flow. Collapse only once it scrolls
   // away, keeping the reading position when the shorter launcher becomes fixed.

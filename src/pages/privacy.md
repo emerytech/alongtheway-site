@@ -21,7 +21,7 @@ Along the Way is an app for homeschool families. It is used by parents. This pol
 
 ## Willow on the website
 
-The public website saves one setting in your browser to remember that Willow has greeted you. It contains no name, identifier, or questions. Willow searches help topics in your browser. Your search stays in the browser until you choose Send to support. Clearing your site data resets the greeting. If your browser blocks storage, you can still open Willow from her portrait.
+The public website saves one setting in your browser to remember whether Willow has greeted you and whether you’ve minimized her. It contains no name, identifier, or questions. Willow searches help topics in your browser. Your search stays in the browser until you choose Send to support. Clearing your site data resets this setting. If your browser blocks storage, you can still open Willow from her portrait.
 
 If you review a message and choose Send to support, we collect your name, reply email and the message you approved. We keep the request and a hash of your network address in the support queue for 30 days to handle requests and limit spam. Resend delivers the message to our support inbox. Email copies are separate from the queue.
 

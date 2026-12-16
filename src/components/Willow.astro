@@ -14,7 +14,7 @@ const portal = 'https://app.alongtheway.cc/willow';
       <span class="invite">Ask me a question →</span>
     </span>
   </a>
-  <button class="dismiss" type="button" aria-label="Dismiss Willow’s greeting" hidden>×</button>
+  <button class="dismiss" type="button" aria-label="Minimize Willow" title="Minimize Willow" hidden>−</button>
   <dialog aria-labelledby="willow-title">
     <div class="intro">
       <span class="portrait"><img src="/art/willow.jpg" width="56" height="56" alt="" /></span>
@@ -106,9 +106,9 @@ const portal = 'https://app.alongtheway.cc/willow';
     border-radius: inherit;
     color: inherit;
   }
-  .ask-label { display:none; font:700 1rem/1.25 var(--sans); padding-right:14px }
+  .ask-label { display:none; font:700 1rem/1.25 var(--sans); padding-right:2px }
   .launcher:has(.welcome[hidden]) { gap:9px }
-  .launcher:has(.welcome[hidden]) .ask-label { display:block }
+  aside:not(.minimized) .launcher:has(.welcome[hidden]) .ask-label { display:block }
   .launcher:has(.welcome[hidden]) .portrait { width:42px }
   .launcher:hover .ask-label { color:var(--link) }
   .portrait {
@@ -140,6 +140,7 @@ const portal = 'https://app.alongtheway.cc/willow';
     flex: none;
     margin-right: 6px;
   }
+  .dismiss { margin-right:1px; font-weight:600 }
   .dismiss:hover { background: var(--soft) }
   .launcher:hover strong { color: var(--link) }
   :is(a, button):focus-visible { outline: 3px solid var(--link); outline-offset: 2px }
@@ -253,7 +254,7 @@ const portal = 'https://app.alongtheway.cc/willow';
       margin: 18px 20px 0 auto;
       max-width: calc(100% - 40px);
     }
-    .ask-label { font-size:.9rem; padding-right:10px }
+    .ask-label { font-size:.9rem; padding-right:0 }
     .launcher:has(.welcome[hidden]) .portrait { width: 36px }
     dialog { inset: 0; margin: auto }
   }

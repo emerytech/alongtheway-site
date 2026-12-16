@@ -38,7 +38,7 @@ assert.match(willow, /const key = 'atw\.willow\.welcomed';/);
 const supportCall = "fetch('https://api.alongtheway.cc/willow/website',";
 assert(willow.includes(supportCall) && willow.includes("credentials: 'omit'"));
 assert(willow.includes("send.addEventListener('click'") && willow.includes('confirmed: true'));
-assert.doesNotMatch(willow.replace(supportCall, '').replace('localStorage.getItem(key)', '').replace("localStorage.setItem(key, '1')", ''),
+assert.doesNotMatch(willow.replace(supportCall, '').replace('localStorage.getItem(key)', '').replace('localStorage.setItem(key, value)', ''),
   /localStorage|fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|indexedDB|https?:/i, 'Only the welcome flag and fixed Willow submission endpoint are allowed');
 for (const filename of htmlFiles) {
   const html = await readFile(filename, 'utf8');
@@ -53,6 +53,7 @@ for (const filename of htmlFiles) {
   }
   assert.equal((html.match(/<aside id="willow"/g) ?? []).length, 1, filename);
   assert.match(html, /class="ask-label"[^>]*>Ask Willow<\/span>/, filename);
+  assert.match(html, /aria-label="Minimize Willow"/, filename);
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   assert.equal(scripts.length, 1, filename);
   assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=|<[^>]+\son\w+\s*=/i, 'No external scripts or inline event handlers');
