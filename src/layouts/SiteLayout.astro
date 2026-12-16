@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import WillowOrigin from '../components/WillowOrigin.astro';
 import Willow from '../components/Willow.astro';
-const showWillow = ['', '/features', '/pricing', '/support'].includes(Astro.url.pathname.replace(/\/$/, ''));
 interface Props { title?: string; description: string; noindex?: boolean; }
 const { title, description, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} · Along the Way` : 'Along the Way · Your homeschool village';
@@ -56,7 +55,7 @@ const current = (url: string) => Astro.url.pathname === url;
         <a class="login-button" href="https://app.alongtheway.cc/sign-in">Log in</a>
       </nav>
     </header>
-    {showWillow && <Willow />}
+    <Willow />
     <main id="main" tabindex="-1"><slot /></main>
     <WillowOrigin />
     <footer class="site-footer">

@@ -216,8 +216,14 @@
   }
   welcome.hidden = dismiss.hidden = false;
   launch.setAttribute('aria-describedby', welcome.id);
-  window.addEventListener('scroll', () => {
-    if (getComputedStyle(root).position === 'fixed') collapse();
-  }, { once: true, passive: true });
+  // The mobile greeting starts in the page flow. Collapse only once it scrolls
+  // away, keeping the reading position when the shorter launcher becomes fixed.
+  function onScroll() {
+    if (welcome.hidden || getComputedStyle(root).position === 'fixed' || root.getBoundingClientRect().bottom <= 0) {
+      window.removeEventListener('scroll', onScroll);
+      collapse();
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('pagehide', collapse, { once: true });
 })();

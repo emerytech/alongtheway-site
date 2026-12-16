@@ -8,7 +8,7 @@ Zeus container through Cloudflare Tunnel. Canonical address:
 
 Astro builds ordinary HTML and CSS from shared layouts and Markdown content. This site
 has no app server, database, account forms, cookies, analytics, tracking pixels or remote fonts.
-Willow’s inline script on Home, Features, Pricing and Support answers questions locally and
+Willow’s inline script on every public page answers questions locally and
 remembers the greeting in this browser with a single flag (`atw.willow.welcomed`).
 The portrait links directly to the portal help library without JavaScript. Only explicit
 contact and pilot form submissions and the final Send to support action in Willow reach

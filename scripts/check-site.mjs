@@ -34,7 +34,6 @@ assert(htmlFiles.length >= 7, 'Expected at least the six public pages and 404.')
 for (const required of ['index.html','features/index.html','pricing/index.html','support/index.html','privacy/index.html','terms/index.html','delete-account/index.html','404.html']) assert(files.includes(path.join(root,required)), `Missing required page: ${required}`);
 const willow = (await Promise.all(['willow-search.js', 'willow.js'].map(name =>
   readFile('src/components/' + name, 'utf8')))).join('\n').trim();
-const willowPages = ['index.html', 'features/index.html', 'pricing/index.html', 'support/index.html'];
 assert.match(willow, /const key = 'atw\.willow\.welcomed';/);
 const supportCall = "fetch('https://api.alongtheway.cc/willow/website',";
 assert(willow.includes(supportCall) && willow.includes("credentials: 'omit'"));
@@ -52,22 +51,21 @@ for (const filename of htmlFiles) {
     assert.match(html, /id="willow-origin-title"/);
     assert.match(html, /Inspired by Isaiah 44:3–4/);
   }
-  const hasWillow = willowPages.includes(path.relative(root, filename));
+  assert.equal((html.match(/<aside id="willow"/g) ?? []).length, 1, filename);
+  assert.match(html, /class="ask-label"[^>]*>Ask Willow<\/span>/, filename);
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-  assert.equal(scripts.length, hasWillow ? 1 : 0, filename);
+  assert.equal(scripts.length, 1, filename);
   assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=|<[^>]+\son\w+\s*=/i, 'No external scripts or inline event handlers');
-  if (hasWillow) {
-    assert.match(scripts[0][1], /\bdata-willow-init\b/);
-    assert.match(scripts[0][1], /type="module"/);
-    assert.match(html, /<template id="willow-topics"/);
-    assert.match(html, /aria-label="Your question for Willow"/);
-    assert.equal(scripts[0][2].trim(), willow, filename);
-    assert.match(html, /href="https:\/\/app\.alongtheway\.cc\/willow"/);
-  }
+  assert.match(scripts[0][1], /\bdata-willow-init\b/);
+  assert.match(scripts[0][1], /type="module"/);
+  assert.match(html, /<template id="willow-topics"/);
+  assert.match(html, /aria-label="Your question for Willow"/);
+  assert.equal(scripts[0][2].trim(), willow, filename);
+  assert.match(html, /href="https:\/\/app\.alongtheway\.cc\/willow"/);
   // Exclude the exact audited script and one local review dialog, never a native network form.
   const reviewForm = /<form\b(?=[^>]*\bid="willow-contact")(?=[^>]*\bmethod="dialog")[^>]*>/gi;
   const reviewTags = html.match(reviewForm) ?? [];
-  assert.equal(reviewTags.length, hasWillow ? 1 : 0, filename);
+  assert.equal(reviewTags.length, 1, filename);
   assert.doesNotMatch(reviewTags.join(''), /action=/i);
   const staticHtml = html.replace(willow, '').replace(reviewForm, '');
   // Ordinary contact and pilot forms are still the only native POSTs.

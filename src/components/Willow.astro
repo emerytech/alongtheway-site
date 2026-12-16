@@ -7,6 +7,7 @@ const portal = 'https://app.alongtheway.cc/willow';
 <aside id="willow" aria-label="Willow help">
   <a href={portal} class="launcher" aria-label="Ask Willow" title="Ask Willow">
     <span class="portrait"><img src="/art/willow.jpg" width="56" height="56" alt="" decoding="async" /></span>
+    <span class="ask-label" aria-hidden="true">Ask Willow</span>
     <span id="willow-greeting" class="welcome" hidden>
       <strong>Hi, I’m Willow!</strong>
       <span>My name comes from the willows beside the water in Isaiah 44:3–4. I’m here to help your family grow.</span>
@@ -105,6 +106,11 @@ const portal = 'https://app.alongtheway.cc/willow';
     border-radius: inherit;
     color: inherit;
   }
+  .ask-label { display:none; font:700 1rem/1.25 var(--sans); padding-right:14px }
+  .launcher:has(.welcome[hidden]) { gap:9px }
+  .launcher:has(.welcome[hidden]) .ask-label { display:block }
+  .launcher:has(.welcome[hidden]) .portrait { width:42px }
+  .launcher:hover .ask-label { color:var(--link) }
   .portrait {
     flex: none;
     width: 56px;
@@ -161,7 +167,7 @@ const portal = 'https://app.alongtheway.cc/willow';
   .question {
     display: flex;
     gap: 4px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--control);
     border-radius: 16px;
     padding: 5px;
     background: var(--soft);
@@ -179,7 +185,7 @@ const portal = 'https://app.alongtheway.cc/willow';
   }
   input::placeholder { color: var(--muted); opacity: 1 }
   .ask { background: var(--accent); color: var(--on-accent); border-radius: 12px; padding: 0 18px }
-  .ask:disabled { opacity: .72; cursor: default }
+  .answers .ask:disabled { background:var(--bg); color:var(--muted); border:1px solid var(--control); cursor:default }
   .ask:enabled:hover { filter: brightness(.93) }
   small { display: block; color: var(--muted); margin: 7px 0 20px 3px; font-size: .8rem }
   .result { outline: none; overflow-wrap: anywhere }
@@ -201,7 +207,7 @@ const portal = 'https://app.alongtheway.cc/willow';
   }
   .choices button::after { content: '›'; font: 1.35rem/1 var(--sans); color: var(--link) }
   .choices button:hover { color: var(--link) }
-  .answers .reset { margin-top: 18px; width: 100%; border-radius: 12px; background: var(--soft); color: var(--ink); border: 1px solid var(--line) }
+  .answers .reset { margin-top: 18px; width: 100%; border-radius: 12px; background: var(--soft); color: var(--ink); border: 1px solid var(--control) }
   .reset:hover { background: var(--selected) }
   .support { padding: 20px; line-height: 1.45 }
   .support p { color: var(--muted); font-size: .91rem }
@@ -209,7 +215,7 @@ const portal = 'https://app.alongtheway.cc/willow';
   .support :is(input, textarea) {
     display: block;
     width: 100%;
-    border: 1px solid var(--line);
+    border: 1px solid var(--control);
     border-radius: 10px;
     padding: 10px;
     font: 400 1rem/1.35 var(--sans);
@@ -232,26 +238,22 @@ const portal = 'https://app.alongtheway.cc/willow';
     margin-top: 5px;
   }
   .support .primary, .answers .primary { margin-top: 16px; background: var(--accent); color: var(--on-accent) }
-  .support button:disabled { cursor: wait; opacity: .7 }
+  .support button:disabled { cursor:wait; background:var(--soft); color:var(--muted) }
   .answers .contact + .reset { margin-top: 6px }
   .support button:hover, .answers .contact:hover { text-decoration: underline }
   .preview { background: var(--soft); border-radius: 14px; padding: 15px; margin: 14px 0; overflow-wrap: anywhere }
   .preview span { font-size: .9rem; color: var(--muted) }
   .preview p { white-space: pre-wrap; margin-top: 12px; color: var(--ink); font-size: 1rem }
   .support .issue { font-weight: 600; color: var(--link) }
-  /* Keep the trial and download buttons clear on small screens. */
+  /* Put the longer first greeting in flow. Keep the compact launcher in reach. */
   @media(max-width: 700px) {
-    aside {
+    aside:has(.welcome:not([hidden])) {
       position: static;
       width: fit-content;
       margin: 18px 20px 0 auto;
       max-width: calc(100% - 40px);
     }
-    aside:has(.welcome[hidden]) {
-      position: absolute;
-      inset: 15px clamp(8px, 4vw, 20px) auto auto;
-      margin: 0;
-    }
+    .ask-label { font-size:.9rem; padding-right:10px }
     .launcher:has(.welcome[hidden]) .portrait { width: 36px }
     dialog { inset: 0; margin: auto }
   }

@@ -50,9 +50,9 @@ const lessons = [
   label:hover { color:var(--link) }
   small { display:block;color:var(--muted);margin-bottom:.22rem;font-size:.8rem;font-weight:500 }
   input { position:absolute;z-index:1;opacity:0;width:2rem;height:2rem;cursor:pointer;margin:0 }
-  .sticker { pointer-events:none;display:grid;place-content:center;flex:none;border:2px solid var(--line);border-radius:.65rem;width:2rem;height:2rem;color:transparent;font-size:1.45rem }
+  .sticker { pointer-events:none;display:grid;place-content:center;flex:none;border:2px solid var(--control);border-radius:.65rem;width:2rem;height:2rem;color:transparent;font-size:1.45rem }
   input:focus-visible + .sticker { outline:3px solid var(--link);outline-offset:3px }
-  input:checked + .sticker { color:#624010;background:#f7d47f;border-color:#d5a959;transform:rotate(-9deg) }
+  input:checked + .sticker { color:#624010;background:#f7d47f;border-color:#94641f;transform:rotate(-9deg) }
   input:checked ~ span:last-child { color:var(--muted) }
   .complete { display:none;color:var(--accent);font-weight:650;padding-bottom:1.1rem }
   .list:not(:has(input:not(:checked))) .complete { display:block }
