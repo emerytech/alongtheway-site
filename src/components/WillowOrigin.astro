@@ -5,6 +5,14 @@
       <h2 id="willow-origin-title">Why <em>Willow?</em></h2>
       <p>In Isaiah, children are pictured growing like willows beside a stream. That’s the picture behind my name. You’re helping your children grow, and I’m here to make the everyday parts of homeschooling a little easier.</p>
       <p class="signature">Willow <span aria-hidden="true">·</span> <span>Inspired by Isaiah 44:3–4</span></p>
+      <nav aria-label="Follow Willow">
+        <strong>Follow Willow</strong>
+        <div class="networks">
+          <a href="https://www.youtube.com/@AlongTheWayWithWillow" rel="me noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/alongthewaywithwillow/" rel="me noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href="https://www.pinterest.com/alongthewaywithwillow/" rel="me noreferrer">Pinterest <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
     </div>
   </div>
 </section>
@@ -17,9 +25,18 @@
   p { margin-top:12px; line-height:1.65; text-wrap:pretty }
   .signature { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font:italic 1.4rem var(--serif); color:var(--accent) }
   .signature span { font:500 .82rem var(--sans); color:var(--muted) }
+  nav, .networks { display:flex; flex-wrap:wrap; align-items:center; column-gap:1.1rem }
+  nav { margin-top:18px; padding-top:12px; border-top:1px solid var(--line); font-size:.9rem }
+  nav a { display:inline-flex; align-items:center; gap:.2em; min-height:44px; color:var(--link); text-underline-offset:.22em }
+  nav a:hover { text-decoration-thickness:2px }
+  @media(max-width:700px) {
+    nav { flex-direction:column; align-items:flex-start }
+    .networks { column-gap:clamp(.65rem, 3vw, 1rem) }
+  }
   @media(max-width:560px) {
     .wrap { flex-direction:column; text-align:center }
-    .signature { justify-content:center }
+    .signature, .networks { justify-content:center }
+    nav { align-items:center }
   }
   @media print { .willow-origin { display:none } }
 </style>
