@@ -10,6 +10,7 @@
         <div class="networks">
           <a href="https://www.youtube.com/@AlongTheWayWithWillow" rel="me noreferrer">YouTube <span aria-hidden="true">↗</span></a>
           <a href="https://www.instagram.com/alongthewaywithwillow/" rel="me noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href="https://www.facebook.com/alongthewaywithwillow/" rel="me noreferrer">Facebook <span aria-hidden="true">↗</span></a>
           <a href="https://www.pinterest.com/alongthewaywithwillow/" rel="me noreferrer">Pinterest <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
@@ -32,6 +33,9 @@
   @media(max-width:700px) {
     nav { flex-direction:column; align-items:flex-start }
     .networks { column-gap:clamp(.65rem, 3vw, 1rem) }
+  }
+  @media(max-width:420px) {
+    .networks { display:grid; grid-template-columns:repeat(2,auto); column-gap:1.6rem }
   }
   @media(max-width:560px) {
     .wrap { flex-direction:column; text-align:center }
