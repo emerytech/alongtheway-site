@@ -8,7 +8,7 @@ intro: "What the app keeps, why, who can see it, and how to remove it."
 eyebrow: FAMILY PRIVACY
 ---
 
-**Effective November 12, 2026. Billing information updated December 11, 2026.** Along the Way is made and operated by **ETS3D LLC**, a Missouri company.
+**Effective November 12, 2026. Billing information updated December 11, 2026. Family activity and feedback information updated December 22, 2026.** Along the Way is made and operated by **ETS3D LLC**, a Missouri company.
 
 Along the Way is an app for homeschool families. It is used by parents. This policy says what the app keeps, why, who can see it, and how to remove it. If anything here is unclear, write to [support@alongtheway.cc](mailto:support@alongtheway.cc).
 
@@ -40,6 +40,14 @@ A signed-in child can see only their own checklist for the day, their own book l
 ## What we keep
 
 The mobile app sends a random installation code, its platform, and an activity signal while it is open. We keep a hash of the code with the first open and latest activity times, separately from family accounts. Our private usage dashboard shows aggregate counts. These signals do not include names, lessons, or location.
+
+### Family activity and optional feedback
+
+Our team uses a private dashboard to see which parts of Along the Way families use and where they might need help. We use sign-in times and dates on saved records to show your family name, the features you used and when you last used them. The dashboard leaves out children’s names, lesson titles and the contents of your records.
+
+**Share feature visits** is off by default. If you turn it on in Settings, we also record the last time your parent account opened each supported section, even if you didn’t save anything. This setting applies across your devices. It doesn’t record visits from child sign-ins. Turning it off deletes your shared visits. It leaves your saved records and sign-in history in place.
+
+A parent can answer one optional question about how Along the Way is working for the family. Our team can see your family name, the answer and the date. Choosing **Need help** lets you open Willow. You decide whether to contact support. Choosing **No thanks** saves your preference to skip the question without recording a rating.
 
 ### About you, the parent
 
