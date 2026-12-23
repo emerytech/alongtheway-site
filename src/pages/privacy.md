@@ -8,7 +8,7 @@ intro: "What the app keeps, why, who can see it, and how to remove it."
 eyebrow: FAMILY PRIVACY
 ---
 
-**Effective November 12, 2026. Billing information updated December 11, 2026. Family activity and feedback information updated December 22, 2026.** Along the Way is made and operated by **ETS3D LLC**, a Missouri company.
+**Effective November 12, 2026. Billing information updated December 11, 2026. Family activity, feedback and calendar information updated December 22, 2026.** Along the Way is made and operated by **ETS3D LLC**, a Missouri company.
 
 Along the Way is an app for homeschool families. It is used by parents. This policy says what the app keeps, why, who can see it, and how to remove it. If anything here is unclear, write to [support@alongtheway.cc](mailto:support@alongtheway.cc).
 
@@ -59,6 +59,20 @@ A parent can answer one optional question about how Along the Way is working for
 - A first name and, if you give one, a grade level. We do not ask for a last name, birthdate, email, or photo of the child for identification.
 - School records you choose to keep: time logged by subject, notes and photos of work, plans, attendance, courses and grades if you turn them on, weekly goals, books read and book reports, Bible reading progress, highlights and notes.
 - Keepsakes: photos of a child's artwork and projects.
+
+### Your family calendar
+
+We store the family events you enter, including titles, dates, times, assignments and whether you show them on the shared family board. Other parents on your family account can see these events. We do not post them to your village.
+
+**Private view.** If you choose to display personal calendars on your device, those events stay on that device. They do not appear on the family board or go to our server.
+
+**Two-way sync.** If you connect Google Calendar, we create a separate calendar called **Along the Way • Family**. Our Google connection can only access calendars the app creates. You can also choose a dedicated calendar through Apple Calendar or your Android device. Only family events you select are sent to the connected calendar. Eligible events added there are imported into your family account and start hidden from the shared board. Edits and deletions can sync in both directions. Anyone with access to the connected calendar can see the titles you share, so leave private details out of titles.
+
+We exchange event titles, dates, times and identifiers to keep the two copies in sync. We use time zones, event status and version information to match changes and skip unsupported events. We do not send child profiles, grades, lesson records, notes or photos to Google Calendar. We store the Google calendar identifier, an encrypted authorization token and sync information on our server. Device sync uses a random device identifier. We use Google Calendar data only to provide the calendar features you choose.
+
+**Disconnecting.** Open **Family calendar → Connect** to stop syncing. Disconnecting Google removes our saved access token and the links between events. You can also revoke access in your [Google Account](https://myaccount.google.com/connections). Copies already saved in either calendar remain until you delete them. To remove both copies after disconnecting, delete each one separately.
+
+**Read-only subscriptions.** Anyone with your private subscription link can see the dates, times and general labels you choose to include. The feed leaves out names, event titles, addresses and notes. You can revoke the link in **Connect**. A calendar provider may keep copies it already downloaded.
 
 ### Things you share with your village
 
