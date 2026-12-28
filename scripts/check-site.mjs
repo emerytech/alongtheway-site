@@ -92,7 +92,8 @@ for (const filename of htmlFiles) {
       if (match[1] === 'src') throw new Error(`External resource: ${value}`);
       continue;
     }
-    const [pathname, fragment] = value.split('#');
+    const [resource, fragment] = value.split('#');
+    const [pathname] = resource.split('?');
     let target = pathname ? path.resolve(root, '.' + (pathname.startsWith('/') ? pathname : '/' + path.posix.join(path.relative(root, path.dirname(filename)), pathname))) : filename;
     if (pathname.endsWith('/')) target = path.join(target, 'index.html');
     const info = await stat(target).catch(() => null);
