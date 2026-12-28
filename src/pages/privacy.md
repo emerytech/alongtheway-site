@@ -8,7 +8,7 @@ intro: "What the app keeps, why, who can see it, and how to remove it."
 eyebrow: FAMILY PRIVACY
 ---
 
-**Effective November 12, 2026. Billing information updated December 11, 2026. Family activity, feedback and calendar information updated December 22, 2026.** Along the Way is made and operated by **ETS3D LLC**, a Missouri company.
+**Effective November 12, 2026. Billing information updated December 11, 2026. Family activity, feedback and calendar information updated December 22, 2026. Curriculum library information added December 28, 2026.** Along the Way is made and operated by **ETS3D LLC**, a Missouri company.
 
 Along the Way is an app for homeschool families. It is used by parents. This policy says what the app keeps, why, who can see it, and how to remove it. If anything here is unclear, write to [support@alongtheway.cc](mailto:support@alongtheway.cc).
 
@@ -35,7 +35,7 @@ A parent can choose to let one of their children use the app on the child's own 
 
 A parent can also set up a tablet the children share. The parent does this once, with their own password or a one-time setup code from their own app. The tablet does not keep the parent's password or the parent's sign-in. It then shows the first names of that family's children, and each child taps their own name. A parent may set a short PIN for a child, which we keep in a scrambled form; it is a simple gate between brothers and sisters, not a security lock. A parent can sign every such tablet out from their own app, and taking a tablet out of this mode needs a parent's password. The same limits below apply on a shared tablet.
 
-A signed-in child can see only their own checklist for the day, their own book log, and the Bible with their own reading progress, highlights, and notes. They can tick off checklist items, add books and book reports, and mark chapters and verses. What they add is kept in the family's records, where the parent can see, change, and delete it. A child's sign-in cannot reach other children's records, the village, other families, photos, location sharing, settings, purchases, or account deletion.
+A signed-in child can see their own checklist for the day, their own book log, curriculum pages a parent assigns to them, and the Bible with their own reading progress, highlights, and notes. They can tick off checklist items, add books and book reports, and mark chapters and verses. What they add is kept in the family's records, where the parent can see, change, and delete it. A child's sign-in cannot reach other children's records, the village, other families, family photo collections, location sharing, settings, purchases, or account deletion.
 
 ## What we keep
 
@@ -59,6 +59,16 @@ A parent can answer one optional question about how Along the Way is working for
 - A first name and, if you give one, a grade level. We do not ask for a last name, birthdate, email, or photo of the child for identification.
 - School records you choose to keep: time logged by subject, notes and photos of work, plans, attendance, courses and grades if you turn them on, weekly goals, books read and book reports, Bible reading progress, highlights and notes.
 - Keepsakes: photos of a child's artwork and projects.
+
+### Your curriculum library
+
+When you add a photo or PDF, the app uploads the whole file to our server, even if you select only a few PDF pages. Our server converts the selected pages to images and recognizes the text. It discards the original upload and temporary files after processing.
+
+We keep the book title, page images in order, recognized text with any corrections you make, and which pages you assign to each child. We also keep a digital fingerprint of the file and the page number to avoid saving the same page twice.
+
+Parents on your account can see the whole library. A child can open only the pages assigned to them. We do not share the library with your village. When someone chooses **Read aloud**, the app passes the text to the device or browser’s speech service. Depending on the voice, that service may process the text online.
+
+You can remove a child's access at any time. A page already open may stay visible until the child closes it. Deleting a page or book removes its images, text and assignments from our server. Encrypted backups can retain a copy for up to 90 days.
 
 ### Your family calendar
 
